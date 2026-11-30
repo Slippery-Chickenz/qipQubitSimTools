@@ -11,6 +11,7 @@
 		"state": true,
 		"duration": true,
 		"probability": "-z",
+		"measurement": "-z",
 		"bloch_coords": true,
 		"times": true,
 		"waveform": true,
@@ -23,13 +24,13 @@
 			{
 				"name": "ATMGate",
 				"parameters": {
-					"rise_time": 20,
-					"fall_time": 100,
-					"max_amplitude": 0.1,
-					"max_frequency": 0.5,
+					"rise_time": 5,
+					"fall_time": 18,
+					"max_amplitude": 1,
+					"max_frequency": 1,
 					"rise_gradient": 0.75,
 					"fall_gradient": 0.2,
-					"duration": 160
+					"duration": 30
 				}
 			}
 		],
@@ -39,10 +40,10 @@
 		{
 			"larmor": {
 				"base_value": 0,
-				"pink_noise_power": 0.2,
+				"pink_noise_power": 0.0,
 				"white_noise_power": 0
 			},
-			"guess_larmor": { "linspace" : [-0.7, 0.2, 100] },
+			"guess_larmor": { "linspace" : [-1.4, 1.4, 500] },
 			"decoherence": 0,
 			"init_state": "+z"
 		}
