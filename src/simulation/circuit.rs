@@ -15,22 +15,25 @@ pub struct Circuit {
     /// time steps.
     frequency: f64,
     time: f64,
+    ///Guess at the rabi frequency for the gates the depend on it
+    guess_rabi: f64,
 }
 
 impl Circuit {
     /// Create a new empty circuit object
-    pub fn new() -> Circuit {
+    pub fn new(guess_rabi: f64) -> Circuit {
         return Circuit {
             gates: vec![],
             duration: 0.,
             frequency: 0.,
             time: 0.,
+            guess_rabi: guess_rabi,
         };
     }
     /// Create a new circuit object with the gates given in a vector
     /// Equivalent to `circuit::new();` followed by `circuit.add_gates(gates);`
-    pub fn from_vec(gates: Vec<Box<dyn Gate>>) -> Circuit {
-        let mut circuit: Circuit = Circuit::new();
+    pub fn from_vec(guess_rabi: f64, gates: Vec<Box<dyn Gate>>) -> Circuit {
+        let mut circuit: Circuit = Circuit::new(guess_rabi);
         circuit.add_gates(gates);
         return circuit;
     }
@@ -43,13 +46,15 @@ impl Circuit {
         return 1;
     }
     /// Add a gate to the end of the circuit
-    pub fn add_gate(&mut self, gate: Box<dyn Gate>) -> () {
+    pub fn add_gate(&mut self, mut gate: Box<dyn Gate>) -> () {
+        gate.set_rabi(self.guess_rabi);
         self.duration += gate.get_duration();
         self.gates.push(gate);
     }
     /// Add a vector of gates onto the end of the circuit
     pub fn add_gates(&mut self, mut gates: Vec<Box<dyn Gate>>) -> () {
-        for gate in &gates {
+        for gate in &mut gates {
+            gate.set_rabi(self.guess_rabi);
             self.duration += gate.get_duration();
         }
         self.gates.append(&mut gates);

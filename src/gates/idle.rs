@@ -38,4 +38,8 @@ impl Gate for Idle {
     fn get_duration(&self) -> f64 {
         return self.duration;
     }
+    /// Does not depend on Rabi Frequency
+    fn set_rabi(&mut self, _rabi: f64) -> () {
+        return;
+    }
 }

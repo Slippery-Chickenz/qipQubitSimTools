@@ -26,15 +26,18 @@
 			{ "name": "PiO2X" },
 			{ "name": "PiO2Y" }
 		],
-		"order": ["PiO2X", "Idle", "PiO2Y"]
+		"order": ["PiO2X", "Idle", "PiO2Y"],
+		"guess_rabi": 1
 	},
 	"qubits": [
 		{
 			"larmor": {
 				"base_value": 0,
-				"pink_noise_power": 0.1
+				"pink_noise_power": 0.1,
+				"white_noise_power": 0
 			},
-			"guess_larmor": { "linspace" : [-1, 1, 200] },
+			"guess_larmor": { "linspace" : [-1, 1, 50] },
+			"rabi": 1,
 			"decoherence": 0,
 			"init_state": "+z"
 		}

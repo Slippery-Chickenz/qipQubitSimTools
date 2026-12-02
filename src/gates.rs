@@ -2,7 +2,6 @@ pub mod atm_gate;
 pub mod constant;
 pub mod cpmg;
 pub mod idle;
-pub mod pi;
 pub mod pi_o_2_x;
 pub mod pi_o_2_y;
 pub mod pi_x;
@@ -30,6 +29,7 @@ pub trait Gate {
     fn get_frequency(&self, t: f64) -> f64;
     fn get_phase(&self, t: f64) -> f64;
     fn get_duration(&self) -> f64;
+    fn set_rabi(&mut self, rabi: f64) -> ();
 }
 
 /// Macro to make the check_name function and implement the CheckGateName trait for an arbitrary

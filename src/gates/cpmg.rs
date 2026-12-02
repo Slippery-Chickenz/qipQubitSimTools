@@ -1,5 +1,5 @@
 use crate::default_name;
-use crate::gates::{CheckGateName, Gate, Idle, PiX, PiY};
+use crate::gates::{CheckGateName, Gate, Idle, PiY};
 
 /// Struct for a gate which just idles
 pub struct CPMG {
@@ -81,5 +81,12 @@ impl Gate for CPMG {
     /// Get the duration for the ATM Gate
     fn get_duration(&self) -> f64 {
         return self.duration;
+    }
+    /// Update the rabi frequency for all the sub gates
+    fn set_rabi(&mut self, rabi: f64) -> () {
+        // Loop over all the pulses
+        for gate in self.gates.iter_mut() {
+            gate.set_rabi(rabi);
+        }
     }
 }

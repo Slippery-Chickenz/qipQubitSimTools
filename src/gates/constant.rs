@@ -43,4 +43,8 @@ impl Gate for Constant {
     fn get_duration(&self) -> f64 {
         return self.constant_pulse.get_duration();
     }
+    /// Does not depend on rabi frequency
+    fn set_rabi(&mut self, _rabi: f64) -> () {
+        return;
+    }
 }

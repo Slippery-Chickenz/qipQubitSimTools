@@ -15,6 +15,8 @@ pub struct CircuitBlueprint {
     circuit_data: Vec<String>,
     /// Gate directory to map human readable gate names to their position in the vector
     gate_directory: HashMap<String, GateBlueprint>,
+    /// Guess at the rabi frequency to use for dependent gates
+    guess_rabi: f64,
 }
 
 impl CircuitBlueprint {
@@ -33,15 +35,25 @@ impl CircuitBlueprint {
             json_values = serde_json::from_reader(circuit_reader).unwrap();
         }
 
+        // Vector of parameters to be swept over
+        let mut swept_parameters: Vec<SweepParameter> = vec![];
+
+        // Get the guess at the rabi frequency
+        let (guess_rabi, sweep_parameter_option): (f64, Option<SweepParameter>) =
+            SweepParameter::from_json(
+                "guess_rabi",
+                serde_json::from_value(json_values.remove("guess_rabi").unwrap()).unwrap(),
+            );
+        if let Some(sweep_parameter) = sweep_parameter_option {
+            swept_parameters.push(sweep_parameter);
+        }
+
         // Ordered vector of gate names to construct the circuit
         let circuit_data: Vec<String> =
             serde_json::from_value(json_values.remove("order").unwrap()).unwrap();
 
         // Map the circuit name strings to a blueprint to construct the circuit objects
         let mut gate_directory: HashMap<String, GateBlueprint> = HashMap::new();
-
-        // Vector of parameters to be swept over
-        let mut gate_swept_parameters: Vec<SweepParameter> = vec![];
 
         // Loop over the array of gates
         // for gate_values in json_values["gates"].as_array().unwrap().iter() {
@@ -67,29 +79,31 @@ impl CircuitBlueprint {
                     .unwrap_or_default();
 
             // Get a blueprint and the swept parameters for the given gate defined by the string
-            let (gate_blueprint, mut swept_parameters): (GateBlueprint, Vec<SweepParameter>) =
+            let (gate_blueprint, mut gate_swept_parameters): (GateBlueprint, Vec<SweepParameter>) =
                 GateBlueprint::from_json(gate_type.to_string(), gate_data);
 
             gate_directory.insert(gate_name.to_string(), gate_blueprint);
 
             // Add to the path in the sweep parameter to track it for updates later
-            for sweep_parameter in &mut swept_parameters {
+            for sweep_parameter in &mut gate_swept_parameters {
                 sweep_parameter.add_path(gate_name.to_string());
+                sweep_parameter.add_path("gate".to_owned());
             }
             // Append the sweep parameters from this gate to the overall
-            gate_swept_parameters.append(&mut swept_parameters);
+            swept_parameters.append(&mut gate_swept_parameters);
         }
         return (
             CircuitBlueprint {
                 circuit_data: circuit_data,
                 gate_directory: gate_directory,
+                guess_rabi: guess_rabi,
             },
-            gate_swept_parameters,
+            swept_parameters,
         );
     }
     pub fn get_circuit(&self) -> Circuit {
         // Circuit object to construct
-        let mut circuit: Circuit = Circuit::new();
+        let mut circuit: Circuit = Circuit::new(self.guess_rabi);
 
         for gate_name in &self.circuit_data {
             circuit.add_gate(self.gate_directory.get(gate_name).unwrap().get_gate());
@@ -102,10 +116,16 @@ impl CircuitBlueprint {
         path_index: usize,
         value_index: usize,
     ) -> () {
-        self.gate_directory
-            .get_mut(sweep_parameter.get_path(path_index))
-            .unwrap()
-            .update_parameters(sweep_parameter, 2, value_index);
+        // Match the path to be updated with either the guess larmor or the larmor and set it
+        match sweep_parameter.get_path(path_index).as_str() {
+            "gate" => self
+                .gate_directory
+                .get_mut(sweep_parameter.get_path(path_index + 1))
+                .unwrap()
+                .update_parameters(sweep_parameter, path_index + 2, value_index),
+            "guess_rabi" => self.guess_rabi = sweep_parameter.get_value(value_index),
+            _ => return,
+        }
         return;
     }
 }

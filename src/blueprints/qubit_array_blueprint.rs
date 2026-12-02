@@ -18,6 +18,8 @@ pub struct QubitArrayBlueprint {
     decoherence: f64,
     /// Inital state for the qubit
     init_state: Array1<Complex64>,
+    /// Rabi frequency of the qubit
+    rabi_frequency: f64,
 }
 
 impl QubitArrayBlueprint {
@@ -61,6 +63,15 @@ impl QubitArrayBlueprint {
             swept_parameters.push(sweep_parameter);
         }
 
+        let (rabi_frequency, sweep_parameter_option): (f64, Option<SweepParameter>) =
+            SweepParameter::from_json(
+                "rabi",
+                serde_json::from_value(q1_values.remove("rabi").unwrap()).unwrap(),
+            );
+        if let Some(sweep_parameter) = sweep_parameter_option {
+            swept_parameters.push(sweep_parameter);
+        }
+
         let init_state: Array1<Complex64> =
             get_state_from_json(q1_values.remove("init_state").unwrap());
 
@@ -70,6 +81,7 @@ impl QubitArrayBlueprint {
                 guess_larmor: guess_larmor,
                 decoherence: decoherence,
                 init_state: init_state,
+                rabi_frequency: rabi_frequency,
             },
             swept_parameters,
         );
@@ -88,6 +100,7 @@ impl QubitArrayBlueprint {
                 .larmor
                 .update_parameters(sweep_parameter, path_index + 1, value_index),
             "decoherence" => self.decoherence = sweep_parameter.get_value(value_index),
+            "rabi" => self.rabi_frequency = sweep_parameter.get_value(value_index),
             _ => return,
         }
         return;
@@ -100,6 +113,7 @@ impl QubitArrayBlueprint {
             self.guess_larmor,
             self.decoherence,
             self.init_state.clone(),
+            self.rabi_frequency,
         );
     }
 }

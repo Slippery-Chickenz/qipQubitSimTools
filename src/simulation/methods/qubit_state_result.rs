@@ -107,7 +107,6 @@ impl SimulationResultGetter for QubitStateResult {
         return self.simulation_times.get_duration();
     }
     fn get_bloch_coords_cart(&self) -> Array3<f64> {
-
         let mut coords: Array3<f64> =
             Array3::<f64>::zeros([self.states.shape()[0], self.states.shape()[1], 3]);
 

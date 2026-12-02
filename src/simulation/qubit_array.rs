@@ -17,8 +17,8 @@ pub struct QubitArray {
     guess_larmor: f64,
     /// Coefficient to determine how strong decoherence is
     decoherence: f64,
-    // /// Simulation times for the simulation
-    // simulation_times: Option<Rc<SimulationTimes>>,
+    /// Rabi frequency of the qubit
+    rabi_frequency: f64,
 }
 
 impl QubitArray {
@@ -30,6 +30,7 @@ impl QubitArray {
         guess_larmor: f64,
         decoherence: f64,
         starting_state: Array1<Complex64>,
+        rabi_frequency: f64,
     ) -> QubitArray {
         return QubitArray {
             num_qubts: num_qubits,
@@ -37,7 +38,7 @@ impl QubitArray {
             larmor: larmor,
             guess_larmor: guess_larmor,
             decoherence: decoherence,
-            // simulation_times: None,
+            rabi_frequency: rabi_frequency,
         };
     }
     /// Set the simulation times for the qubit array
@@ -78,5 +79,9 @@ impl QubitArray {
     /// Get the guess larmor frequency of the qubits
     pub fn get_guess_larmor(&self) -> f64 {
         return self.guess_larmor;
+    }
+    /// Get the Rabi frequency of the qbuit
+    pub fn get_rabi_frequency(&self) -> f64 {
+        return self.rabi_frequency;
     }
 }
