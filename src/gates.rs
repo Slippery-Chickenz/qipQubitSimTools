@@ -6,6 +6,7 @@ pub mod pi_o_2_x;
 pub mod pi_o_2_y;
 pub mod pi_x;
 pub mod pi_y;
+pub mod pi_ny;
 
 pub use atm_gate::ATMGate;
 pub use constant::Constant;
@@ -15,6 +16,7 @@ pub use pi_o_2_x::PiO2X;
 pub use pi_o_2_y::PiO2Y;
 pub use pi_x::PiX;
 pub use pi_y::PiY;
+pub use pi_ny::PiNY;
 
 /// Trait to guarentee that a gate can be converted into a string
 pub trait CheckGateName {

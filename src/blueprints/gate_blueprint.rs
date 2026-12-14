@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::gates::{ATMGate, CPMG, CheckGateName, Constant, Gate, Idle, PiO2X, PiO2Y, PiX, PiY};
+use crate::gates::{ATMGate, CPMG, CheckGateName, Constant, Gate, Idle, PiO2X, PiO2Y, PiX, PiY, PiNY};
 
 use crate::experiment::SweepParameter;
 
@@ -119,6 +119,13 @@ impl From<&GateBlueprint> for PiY {
     }
 }
 
+impl From<&GateBlueprint> for PiNY {
+    /// Convert from a reference to a gate blueprint to a PiO2X Gate
+    fn from(_blueprint: &GateBlueprint) -> PiNY {
+        return PiNY::new_raw();
+    }
+}
+
 impl From<&GateBlueprint> for ATMGate {
     /// Convert from a reference to a gate blueprint to an ATM Gate
     fn from(blueprint: &GateBlueprint) -> ATMGate {
@@ -167,6 +174,7 @@ fn try_convert_blueprint(mut blueprint: &GateBlueprint) -> Option<Box<dyn Gate>>
         try_convert_blueprint_to::<PiX>,
         try_convert_blueprint_to::<PiO2Y>,
         try_convert_blueprint_to::<PiY>,
+        try_convert_blueprint_to::<PiNY>,
         try_convert_blueprint_to::<ATMGate>,
         try_convert_blueprint_to::<CPMG>,
     ];
