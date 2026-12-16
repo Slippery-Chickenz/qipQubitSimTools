@@ -22,7 +22,7 @@ use crate::{
 };
 
 use hdf5::Result;
-use indicatif::{ParallelProgressIterator, ProgressBar};
+use indicatif::{ParallelProgressIterator, ProgressBar, ProgressStyle};
 use rayon::prelude::*;
 use serde_json::{Map, Value};
 
@@ -46,6 +46,8 @@ pub struct Experiment {
     results: ExperimentResults,
     /// Flag to save waveform or not
     save_waveform: bool,
+    /// Number of threads to use when running the experiment
+    num_threads: Option<u32>,
 }
 
 impl Experiment {
@@ -61,6 +63,16 @@ impl Experiment {
     }
     /// Get an experiment object from a map of strings to json values
     pub fn from_json(mut json_values: Map<String, Value>) -> Experiment {
+
+        // Get the experiment settings
+        let mut num_threads: Option<u32> = None;
+        if json_values.contains_key("experiment_settings") {
+            let mut experiment_settings: Map<String, Value> = serde_json::from_value(json_values.remove("experiment_settings").unwrap()).unwrap();
+            if experiment_settings.contains_key("num_threads") && experiment_settings.get("num_threads").unwrap().is_u64() {
+                num_threads = Some(serde_json::from_value(experiment_settings.remove("num_threads").unwrap()).unwrap());
+            }
+        }
+
         // Vector to hold the sweep parameters for the experiment
         let mut sweep_parameters: Vec<SweepParameter> = vec![];
 
@@ -120,6 +132,7 @@ impl Experiment {
             sweep_parameters: Rc::clone(&rc_sweep_parameters),
             results: results,
             save_waveform: save_waveform,
+            num_threads: num_threads,
         };
     }
     /// Run the experiment defined in this class and save the results to the given filename
@@ -200,9 +213,16 @@ impl Experiment {
 
         // Make a progress bar to display how fast the experiment is going
         let progress_bar: ProgressBar = ProgressBar::new(num_experiment_iterations as u64);
+        progress_bar.set_style(ProgressStyle::with_template(" {wide_bar} {pos}/{len} | {per_sec} | ETA: {eta} | Elapsed: {elapsed_precise} ")
+            .unwrap());
 
         let mut simulators: Vec<Simulator<M>> =
             Vec::<Simulator<M>>::with_capacity(num_experiment_iterations);
+
+        // Set the number of threads to use
+        if let Some(num_threads) = self.num_threads {
+            rayon::ThreadPoolBuilder::new().num_threads(num_threads as usize).build_global().unwrap();
+        }
 
         // Loop the total number of iterations needed to get through all swept values
         for _i in 0..num_experiment_iterations {

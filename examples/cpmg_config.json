@@ -1,10 +1,12 @@
 {
+	"experiment_settings": {
+		"num_threads": 8
+	},
 	"simulation_settings": {
 		"step_size": 0.005,
 		"num_shots": 100,
-		"num_samples": 500,
+		"num_samples": 200,
 		"method": "PadeState",
-		"umethod": "RK",
 		"frame": "Rotating"
 	},
 	"output": {
@@ -34,8 +36,8 @@
 			{ 
 				"name": "CPMG",
 				"parameters": { 
-					"tau": { "geomspace": [10, 10000, 20] },
-					"num_pi": [128]
+					"tau": { "geomspace": [1, 10000, 120] },
+					"num_pi": { "linspace": [8, 128, 31] }
 				}
 			}
 		],
