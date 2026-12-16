@@ -44,14 +44,13 @@ impl SimulationTimes {
         let sample_indicies: Vec<usize>;
 
         if num_samples != 1 {
-        sample_indicies =
-            Array1::<f64>::linspace(0., (iteration_times.len() - 1) as f64, num_samples)
-                .map(|x| {
-                    return *x as usize;
-                })
-                .to_vec();
-        }
-        else {
+            sample_indicies =
+                Array1::<f64>::linspace(0., (iteration_times.len() - 1) as f64, num_samples)
+                    .map(|x| {
+                        return *x as usize;
+                    })
+                    .to_vec();
+        } else {
             sample_indicies = vec![iteration_times.len()];
         }
 

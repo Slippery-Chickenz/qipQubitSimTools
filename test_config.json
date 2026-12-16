@@ -1,18 +1,21 @@
 {
+	"experiment_settings": {
+		"num_threads": 8
+	},
 	"simulation_settings": {
-		"step_size": 0.0001,
+		"step_size": 0.005,
 		"num_shots": 100,
-		"num_samples": 100,
+		"num_samples": 200,
 		"method": "PadeState",
 		"frame": "Rotating"
 	},
 	"output": {
 		"state": false,
-		"probability": "-z",
+		"probability": false,
 		"measurement": "-z",
 		"bloch_coords": true,
 		"larmors": false,
-		"times": true,
+		"times": false,
 		"waveform": false,
 		"hamiltonians": false,
 		"adiabaticity": false,
@@ -33,23 +36,23 @@
 			{ 
 				"name": "CPMG",
 				"parameters": { 
-					"tau": 1,
-					"num_pi": 1
+					"tau": { "geomspace": [1, 10000, 120] },
+					"num_pi": { "linspace": [8, 128, 31] }
 				}
 			}
 		],
-		"order": ["PiO2X"],
-		"guess_rabi": [0.1, 0.25, 0.5, 1, 2, 5, 10]
+		"order": ["PiO2X", "CPMG", "PiO2X"],
+		"guess_rabi": 1
 	},
 	"qubits": [
 		{
 			"larmor": {
 				"base_value": 0,
-				"pink_noise_power": 2,
+				"pink_noise_power": 0.1,
 				"white_noise_power": 0
 			},
 			"guess_larmor": 0,
-			"rabi": [0.1, 0.25, 0.5, 1, 2, 5, 10],
+			"rabi": 1,
 			"decoherence": 0,
 			"init_state": "+z"
 		}

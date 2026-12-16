@@ -63,13 +63,18 @@ impl Experiment {
     }
     /// Get an experiment object from a map of strings to json values
     pub fn from_json(mut json_values: Map<String, Value>) -> Experiment {
-
         // Get the experiment settings
         let mut num_threads: Option<u32> = None;
         if json_values.contains_key("experiment_settings") {
-            let mut experiment_settings: Map<String, Value> = serde_json::from_value(json_values.remove("experiment_settings").unwrap()).unwrap();
-            if experiment_settings.contains_key("num_threads") && experiment_settings.get("num_threads").unwrap().is_u64() {
-                num_threads = Some(serde_json::from_value(experiment_settings.remove("num_threads").unwrap()).unwrap());
+            let mut experiment_settings: Map<String, Value> =
+                serde_json::from_value(json_values.remove("experiment_settings").unwrap()).unwrap();
+            if experiment_settings.contains_key("num_threads")
+                && experiment_settings.get("num_threads").unwrap().is_u64()
+            {
+                num_threads = Some(
+                    serde_json::from_value(experiment_settings.remove("num_threads").unwrap())
+                        .unwrap(),
+                );
             }
         }
 
@@ -213,15 +218,43 @@ impl Experiment {
 
         // Make a progress bar to display how fast the experiment is going
         let progress_bar: ProgressBar = ProgressBar::new(num_experiment_iterations as u64);
-        progress_bar.set_style(ProgressStyle::with_template(" {wide_bar} {pos}/{len} | {per_sec} | ETA: {eta} | Elapsed: {elapsed_precise} ")
-            .unwrap());
+        progress_bar.set_style(
+            ProgressStyle::with_template(
+                " {wide_bar} {pos}/{len} | {per_sec} | ETA: {eta} | Elapsed: {elapsed_precise} ",
+            )
+            .unwrap(),
+        );
 
         let mut simulators: Vec<Simulator<M>> =
             Vec::<Simulator<M>>::with_capacity(num_experiment_iterations);
 
         // Set the number of threads to use
         if let Some(num_threads) = self.num_threads {
-            rayon::ThreadPoolBuilder::new().num_threads(num_threads as usize).build_global().unwrap();
+            if num_threads == 1 {
+                // Loop the total number of iterations needed to get through all swept values
+                for _i in 0..num_experiment_iterations {
+                    self.results.add_simulation_result(
+                        &sweep_parameter_indicies,
+                        &mut Simulator::<M>::new(
+                            self.circuit_blueprint.get_circuit(),
+                            self.qubit_array_blueprint.get_qubit_array(),
+                            self.simulation_settings_blueprint.get_simulation_settings(),
+                        )
+                        .run(),
+                    );
+                    // Increment and update the parameters to set the values at the given indicies
+                    self.increment_sweep_indices(&mut sweep_parameter_indicies);
+                    self.update_parameters(&sweep_parameter_indicies);
+                    progress_bar.inc(1);
+                }
+                progress_bar.finish();
+                return;
+            } else {
+                rayon::ThreadPoolBuilder::new()
+                    .num_threads(num_threads as usize)
+                    .build_global()
+                    .unwrap();
+            }
         }
 
         // Loop the total number of iterations needed to get through all swept values
