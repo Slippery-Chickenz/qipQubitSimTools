@@ -1,0 +1,57 @@
+{
+	"simulation_settings": {
+		"step_size": 0.0001,
+		"num_shots": 100,
+		"num_samples": 100,
+		"method": "PadeState",
+		"frame": "Rotating"
+	},
+	"output": {
+		"state": false,
+		"probability": "-z",
+		"measurement": "-z",
+		"bloch_coords": true,
+		"larmors": false,
+		"times": true,
+		"waveform": false,
+		"hamiltonians": false,
+		"adiabaticity": false,
+		"eigenstates": false
+	},
+	"circuit": { 
+		"gates": [
+			{
+				"name": "Idle",
+				"parameters": { 
+					"duration": 1
+				}
+			},
+			{ "name": "PiO2X" },
+			{ "name": "PiX" },
+			{ "name": "PiO2Y" },
+			{ "name": "PiY" },
+			{ 
+				"name": "CPMG",
+				"parameters": { 
+					"tau": 1,
+					"num_pi": 1
+				}
+			}
+		],
+		"order": ["PiO2X"],
+		"guess_rabi": [0.1, 0.25, 0.5, 1, 2, 5, 10]
+	},
+	"qubits": [
+		{
+			"larmor": {
+				"base_value": 0,
+				"pink_noise_power": 2,
+				"white_noise_power": 0
+			},
+			"guess_larmor": 0,
+			"rabi": [0.1, 0.25, 0.5, 1, 2, 5, 10],
+			"decoherence": 0,
+			"init_state": "+z"
+		}
+	]
+}
