@@ -13,11 +13,15 @@ impl PiNY {
     // const PI_Y_PULSE: Constant = Constant::new(1., 0., -(std::f64::consts::PI) / 2., 1.);
     /// Get a box to a PiNY gate
     pub fn new() -> Box<PiNY> {
-        return Box::new(PiNY { constant_pulse: Constant::new(0., 0., 0., 0.) });
+        return Box::new(PiNY {
+            constant_pulse: Constant::new(0., 0., 0., 0.),
+        });
     }
     /// Get a raw PiNY object
     pub fn new_raw() -> PiNY {
-        return PiNY { constant_pulse: Constant::new(0., 0., 0., 0.) };
+        return PiNY {
+            constant_pulse: Constant::new(0., 0., 0., 0.),
+        };
     }
 }
 

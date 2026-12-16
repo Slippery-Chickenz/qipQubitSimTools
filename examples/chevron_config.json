@@ -1,7 +1,7 @@
 {
 	"simulation_settings": {
 		"step_size": 0.05,
-		"num_shots": 100,
+		"num_shots": 50,
 		"num_samples": 1,
 		"method": "PadeState",
 		"frame": "Rotating"
@@ -28,23 +28,25 @@
 			{
 				"name": "Constant",
 				"parameters": {
-					"amplitude": 2,
+					"amplitude": 1,
 					"frequency": 0,
 					"phase": 0,
-					"duration": { "linspace": [0.1, 10, 200] }
+					"duration": { "linspace": [0.1, 8, 100] }
 				}
 			}
 		],
-		"order": ["Constant"]
+		"order": ["Constant"],
+		"guess_rabi": 1
 	},
 	"qubits": [
 		{
 			"larmor": {
 				"base_value": 0,
-				"pink_noise_power": 0.3,
+				"pink_noise_power": 0.5,
 				"white_noise_power": 0
 			},
-			"guess_larmor": { "linspace" : [-1, 1, 100] },
+			"guess_larmor": { "linspace" : [-4, 4, 200] },
+			"rabi": 1,
 			"decoherence": 0,
 			"init_state": "+z"
 		}

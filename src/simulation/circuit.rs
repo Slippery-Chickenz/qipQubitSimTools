@@ -6,9 +6,10 @@ use crate::simulation::SimulationTimes;
 use ndarray::{Array1, Array2};
 
 /// Quantum circuit to be simulated
+#[derive(Debug)]
 pub struct Circuit {
     /// Vector of objects which implement the (Quantum) Gate trait
-    gates: Vec<Box<dyn Gate>>,
+    gates: Vec<Box<dyn Gate + Send>>,
     /// Duration of the circuit. Just the sum of the duration of each gate
     duration: f64,
     /// For the circuit to be simulated the frequency of each gate must be integrated over all the
@@ -32,7 +33,7 @@ impl Circuit {
     }
     /// Create a new circuit object with the gates given in a vector
     /// Equivalent to `circuit::new();` followed by `circuit.add_gates(gates);`
-    pub fn from_vec(guess_rabi: f64, gates: Vec<Box<dyn Gate>>) -> Circuit {
+    pub fn from_vec(guess_rabi: f64, gates: Vec<Box<dyn Gate + Send>>) -> Circuit {
         let mut circuit: Circuit = Circuit::new(guess_rabi);
         circuit.add_gates(gates);
         return circuit;
@@ -46,13 +47,13 @@ impl Circuit {
         return 1;
     }
     /// Add a gate to the end of the circuit
-    pub fn add_gate(&mut self, mut gate: Box<dyn Gate>) -> () {
+    pub fn add_gate(&mut self, mut gate: Box<dyn Gate + Send>) -> () {
         gate.set_rabi(self.guess_rabi);
         self.duration += gate.get_duration();
         self.gates.push(gate);
     }
     /// Add a vector of gates onto the end of the circuit
-    pub fn add_gates(&mut self, mut gates: Vec<Box<dyn Gate>>) -> () {
+    pub fn add_gates(&mut self, mut gates: Vec<Box<dyn Gate + Send>>) -> () {
         for gate in &mut gates {
             gate.set_rabi(self.guess_rabi);
             self.duration += gate.get_duration();

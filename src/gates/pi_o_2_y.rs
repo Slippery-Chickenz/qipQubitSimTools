@@ -16,11 +16,15 @@ impl PiO2Y {
     // const PI02Y_PULSE: Constant = Constant::new(1., 0., -(std::f64::consts::PI) / 2., 0.5);
     /// Get a box to a PiO2Y gate
     pub fn new() -> Box<PiO2Y> {
-        return Box::new(PiO2Y { constant_pulse: Constant::new(0., 0., 0., 0.) });
+        return Box::new(PiO2Y {
+            constant_pulse: Constant::new(0., 0., 0., 0.),
+        });
     }
     /// Get a raw PiO2Y object
     pub fn new_raw() -> PiO2Y {
-        return PiO2Y { constant_pulse: Constant::new(0., 0., 0., 0.) };
+        return PiO2Y {
+            constant_pulse: Constant::new(0., 0., 0., 0.),
+        };
     }
 }
 

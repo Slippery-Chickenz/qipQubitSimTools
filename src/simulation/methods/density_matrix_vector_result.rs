@@ -1,5 +1,5 @@
 use std::mem;
-use std::rc::Rc;
+use std::sync::Arc;
 
 use crate::simulation::{
     SimulationResultGetter, SimulationResultSaver, SimulationSettings, SimulationTimes,
@@ -11,7 +11,7 @@ use num_complex::Complex64;
 
 pub struct DensityMatrixVectorResult {
     /// Times for each sample from the simulation
-    simulation_times: Rc<SimulationTimes>,
+    simulation_times: Arc<SimulationTimes>,
     /// Density matrix at each sample point
     density_matrices: Array3<Complex64>,
     /// Hamiltonian at each sample point
@@ -25,7 +25,7 @@ impl SimulationResultSaver for DensityMatrixVectorResult {
     /// Get a new SimulationResults object with a set set of simulation times and a starting
     /// density matrix
     fn new(
-        simulation_times: Rc<SimulationTimes>,
+        simulation_times: Arc<SimulationTimes>,
         simulation_settings: &SimulationSettings,
     ) -> DensityMatrixVectorResult {
         // Set the array of density matrices. The outer axis is the number of samples and the inner
@@ -179,8 +179,8 @@ impl DensityMatrixVectorResult {
             .to_owned();
     }
     /// Get the simulation times for these results
-    pub fn get_simulation_times(&self) -> Rc<SimulationTimes> {
-        return Rc::clone(&self.simulation_times);
+    pub fn get_simulation_times(&self) -> Arc<SimulationTimes> {
+        return Arc::clone(&self.simulation_times);
     }
     /// Get the probability that a certain sample number is in a given state
     pub fn get_probability(

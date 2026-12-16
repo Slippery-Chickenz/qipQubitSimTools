@@ -6,6 +6,7 @@ use num_complex::Complex64;
 /// Qubit array to be used in a simulation. Holds the number of qubits (currently only supports 1)
 /// the starting density matrix of the qubits, the larmor of each qubit and the guess at what the
 /// larmor is for each qubit
+#[derive(Debug)]
 pub struct QubitArray {
     /// Number of qubits in the array (currently only supports 1)
     num_qubts: u32,

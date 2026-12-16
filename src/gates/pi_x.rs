@@ -13,11 +13,15 @@ impl PiX {
     // const PI_X_PULSE: Constant = Constant::new(1., 0., 0., 1.);
     /// Get a box to a PiO2X gate
     pub fn new() -> Box<PiX> {
-        return Box::new(PiX { constant_pulse: Constant::new(0., 0., 0., 0.) });
+        return Box::new(PiX {
+            constant_pulse: Constant::new(0., 0., 0., 0.),
+        });
     }
     /// Get a raw PiO2X object
     pub fn new_raw() -> PiX {
-        return PiX { constant_pulse: Constant::new(0., 0., 0., 0.) };
+        return PiX {
+            constant_pulse: Constant::new(0., 0., 0., 0.),
+        };
     }
 }
 

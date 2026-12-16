@@ -8,6 +8,7 @@ use ndarray::{Array1, Array2};
 use ndarray_linalg::expm;
 use num_complex::Complex64;
 
+#[derive(Debug)]
 pub struct PadeStateMethod {}
 
 impl SimulationMethod for PadeStateMethod {

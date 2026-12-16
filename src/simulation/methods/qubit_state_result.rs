@@ -1,5 +1,5 @@
 use std::mem;
-use std::rc::Rc;
+use std::sync::Arc;
 
 use crate::simulation::{
     SimulationResultGetter, SimulationResultSaver, SimulationSettings, SimulationTimes,
@@ -8,9 +8,10 @@ use crate::simulation::{
 use ndarray::{Array1, Array2, Array3, Array4, Axis, arr1, s};
 use num_complex::Complex64;
 
+#[derive(Debug)]
 pub struct QubitStateResult {
     /// Times for each sample from the simulation
-    simulation_times: Rc<SimulationTimes>,
+    simulation_times: Arc<SimulationTimes>,
     /// Qubit state at each sample point in the z-basis
     states: Array3<Complex64>,
     /// Hamiltonian at each sample point
@@ -24,7 +25,7 @@ impl SimulationResultSaver for QubitStateResult {
     /// Get a new result object with a set set of simulation times and a starting
     /// state
     fn new(
-        simulation_times: Rc<SimulationTimes>,
+        simulation_times: Arc<SimulationTimes>,
         simulation_settings: &SimulationSettings,
     ) -> QubitStateResult {
         // Set the array of qubit states. The outer axis is the number of samples and the inner
@@ -145,8 +146,8 @@ impl QubitStateResult {
             .to_owned();
     }
     /// Get the simulation times for these results
-    pub fn get_simulation_times(&self) -> Rc<SimulationTimes> {
-        return Rc::clone(&self.simulation_times);
+    pub fn get_simulation_times(&self) -> Arc<SimulationTimes> {
+        return Arc::clone(&self.simulation_times);
     }
     /// Get the probability that a certain sample number is in a given state
     pub fn get_probability(

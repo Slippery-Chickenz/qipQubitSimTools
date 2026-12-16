@@ -1,6 +1,6 @@
 use std::fmt::Debug;
 use std::marker::PhantomData;
-use std::rc::Rc;
+use std::sync::Arc;
 
 use crate::simulation::{Circuit, Hamiltonian, QubitArray, SimulationSettings, SimulationTimes};
 
@@ -10,7 +10,8 @@ use num_complex::Complex64;
 pub trait SimulationMethod {
     type QubitStateType: Clone + Debug;
     type ResultType: SimulationResultSaver<QubitState = Self::QubitStateType>
-        + SimulationResultGetter;
+        + SimulationResultGetter
+        + Send;
     fn evolve_state<T: Hamiltonian>(
         circuit: &mut Circuit,
         qubit_array: &QubitArray,
@@ -27,8 +28,10 @@ pub trait SimulationMethod {
 
 pub trait SimulationResultSaver {
     type QubitState;
-    fn new(simulation_times: Rc<SimulationTimes>, simulation_settings: &SimulationSettings)
-    -> Self;
+    fn new(
+        simulation_times: Arc<SimulationTimes>,
+        simulation_settings: &SimulationSettings,
+    ) -> Self;
     fn save_state(&mut self, shot_num: usize, sample_num: usize, state: Self::QubitState) -> ();
     fn save_starting_state(&mut self, state: Self::QubitState) -> ();
     fn save_hamiltonian(

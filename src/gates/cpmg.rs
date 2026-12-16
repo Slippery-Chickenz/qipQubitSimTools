@@ -4,7 +4,7 @@ use crate::gates::{CheckGateName, Gate, Idle, PiY};
 /// Struct for a gate which just idles
 pub struct CPMG {
     /// Made up of a dynamic number of Idle and PiX Gates
-    gates: Vec<Box<dyn Gate>>,
+    gates: Vec<Box<dyn Gate + Send>>,
     /// Duration of the gate
     duration: f64,
 }
@@ -26,7 +26,7 @@ impl CPMG {
 
         let idle_time: f64 = tau / (num_pi * 2) as f64;
 
-        let mut gates: Vec<Box<dyn Gate>> = vec![Idle::new(idle_time), PiY::new()];
+        let mut gates: Vec<Box<dyn Gate + Send>> = vec![Idle::new(idle_time), PiY::new()];
         let pi_x_duration = gates[1].get_duration();
 
         for _i in 0..num_pi - 1 {

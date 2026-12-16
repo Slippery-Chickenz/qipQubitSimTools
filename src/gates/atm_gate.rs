@@ -10,7 +10,7 @@ pub struct ATMGate {
     /// A rising amplitude and constant frequency
     /// A constant amplitude and falling frequency
     /// A falling amplitude and constant frequency
-    pulses: Vec<Box<dyn Pulse>>,
+    pulses: Vec<Box<dyn Pulse + Send>>,
     // Duration for the total pulse
     duration: f64,
 }
@@ -42,7 +42,7 @@ impl ATMGate {
         let fall_gradient: f64 = max_amplitude * fall_gradient_percent / fall_duration;
 
         // Make an empty list for the pulses
-        let mut pulses: Vec<Box<dyn Pulse>> = vec![];
+        let mut pulses: Vec<Box<dyn Pulse + Send>> = vec![];
 
         // Calculate the rising and falling A and B values for the tangent pulses ($A\tan(bt)$)
         let rise_b: f64 = ATMGate::find_beta(rise_duration, rise_gradient, max_amplitude);

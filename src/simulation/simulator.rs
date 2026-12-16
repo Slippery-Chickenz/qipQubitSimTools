@@ -1,4 +1,4 @@
-use std::{marker::PhantomData, rc::Rc};
+use std::{marker::PhantomData, sync::Arc};
 
 use crate::simulation::{
     Circuit, Hamiltonian, LabFrame, PulseFrame, QubitArray, ReferenceFrame, RotatingFrame,
@@ -6,9 +6,10 @@ use crate::simulation::{
 };
 
 /// Simulator for a given quantum circuit on an array of qubits
+#[derive(Debug)]
 pub struct Simulator<Method: SimulationMethod> {
     /// Times and samples for the simulation to be run and saved at
-    simulation_times: Rc<SimulationTimes>,
+    simulation_times: Arc<SimulationTimes>,
     /// Settings to run the simulation at
     simulation_settings: SimulationSettings,
     /// Circuit to be simulated
@@ -35,7 +36,7 @@ impl<Method: SimulationMethod> Simulator<Method> {
         // num_samples: usize,
     ) -> Simulator<Method> {
         return Simulator::<Method> {
-            simulation_times: Rc::new(SimulationTimes::new(
+            simulation_times: Arc::new(SimulationTimes::new(
                 circuit.get_duration(),
                 simulation_settings.get_dt(),
                 Method::get_num_times_per_step(),
@@ -142,8 +143,10 @@ impl<Method: SimulationMethod> Simulator<Method> {
         Method::QubitStateType,
     ) {
         // Make an empty simulation results to return
-        let mut simulation_results: Method::ResultType =
-            Method::ResultType::new(Rc::clone(&self.simulation_times), &self.simulation_settings);
+        let mut simulation_results: Method::ResultType = Method::ResultType::new(
+            Arc::clone(&self.simulation_times),
+            &self.simulation_settings,
+        );
 
         // Make sure the qubit array has the correct number of qubits for this circuit
         assert!(

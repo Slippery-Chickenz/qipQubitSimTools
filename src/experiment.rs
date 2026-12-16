@@ -13,14 +13,17 @@ pub use sweep_parameter::SweepParameter;
 use experiment_results::ExperimentResults;
 
 use crate::blueprints::SimulationSettingsBlueprint;
-use crate::simulation::{PadeStateMethod, PadeVectorizedMethod, RKMethod, RKVectorizedMethod};
+use crate::simulation::{
+    PadeStateMethod, PadeVectorizedMethod, RKMethod, RKVectorizedMethod, SimulationMethod,
+};
 use crate::{
     blueprints::{CircuitBlueprint, QubitArrayBlueprint, SimulationMethodType},
     simulation::Simulator,
 };
 
 use hdf5::Result;
-use indicatif::ProgressBar;
+use indicatif::{ParallelProgressIterator, ProgressBar};
+use rayon::prelude::*;
 use serde_json::{Map, Value};
 
 /// Error to be returned if construction of an experiment failed
@@ -87,20 +90,6 @@ impl Experiment {
         }
         sweep_parameters.append(&mut qubit_array_sweep_parameters);
 
-        // let num_shots: i64 = json_values
-        //     .get("shots")
-        //     .unwrap_or_default()
-        //     .as_i64()
-        //     .unwrap_or(1);
-        //
-        // if num_shots > 1 {
-        //     sweep_parameters.append(&mut vec![SweepParameter::new(
-        //         vec!["shots".to_string()],
-        //         Array1::<f64>::linspace(0., num_shots as f64, num_shots as usize).to_vec(),
-        //         Option::Some(-1),
-        //     )]);
-        // }
-
         let mut simulation_settings_blueprint: SimulationSettingsBlueprint =
             SimulationSettingsBlueprint::from_json(
                 serde_json::from_value(json_values.remove("simulation_settings").unwrap()).unwrap(),
@@ -135,6 +124,70 @@ impl Experiment {
     }
     /// Run the experiment defined in this class and save the results to the given filename
     pub fn run_experiment(&mut self, filename: &str) -> Result<()> {
+        // // Dimensions of the results
+        // let results_dim: Vec<usize> =
+        //     Vec::from_iter((*self.sweep_parameters).iter().map(|x| x.values_len()));
+        //
+        // // Number of iterations to go through all the parameters
+        // let num_experiment_iterations: usize = results_dim.iter().product();
+        //
+        // // Vector of the current index for each of the swept parameters
+        // let mut sweep_parameter_indicies: Vec<usize> = results_dim.iter().map(|_| 0).collect();
+        //
+        // // Make a progress bar to display how fast the experiment is going
+        // let progress_bar: ProgressBar = ProgressBar::new(num_experiment_iterations as u64);
+
+        // Send the first simulated circuit to the results to save waveform
+        if self.save_waveform {
+            self.results
+                .save_circuit(self.circuit_blueprint.get_circuit());
+        }
+
+        match self.simulation_settings_blueprint.get_simulation_method() {
+            SimulationMethodType::RKMethod => self.run_simulations::<RKMethod>(),
+            SimulationMethodType::RKVectorizedMethod => {
+                self.run_simulations::<RKVectorizedMethod>()
+            }
+            SimulationMethodType::PadeVectorizedMethod => {
+                self.run_simulations::<PadeVectorizedMethod>()
+            }
+            SimulationMethodType::PadeStateMethod => self.run_simulations::<PadeStateMethod>(),
+            // let mut simulators: Vec<Simulator<PadeStateMethod>> =
+            //     Vec::<Simulator<PadeStateMethod>>::with_capacity(num_experiment_iterations);
+            //
+            // // Loop the total number of iterations needed to get through all swept values
+            // for _i in 0..num_experiment_iterations {
+            //     simulators.push(Simulator::<PadeStateMethod>::new(
+            //         self.circuit_blueprint.get_circuit(),
+            //         self.qubit_array_blueprint.get_qubit_array(),
+            //         self.simulation_settings_blueprint.get_simulation_settings(),
+            //     ));
+            //     // Increment and update the parameters to set the values at the given indicies
+            //     self.increment_sweep_indices(&mut sweep_parameter_indicies);
+            //     self.update_parameters(&sweep_parameter_indicies);
+            // }
+            // let simulation_results: Vec<QubitStateResult> = simulators
+            //     .into_par_iter()
+            //     .progress_with(progress_bar.clone())
+            //     .map(|mut simulator| {
+            //         return simulator.run();
+            //     })
+            //     .collect();
+            // let mut sweep_parameter_indicies: Vec<usize> =
+            //     results_dim.iter().map(|_| 0).collect();
+            // for mut result in simulation_results {
+            //     self.results
+            //         .add_simulation_result(&sweep_parameter_indicies, &mut result);
+            //     self.increment_sweep_indices(&mut sweep_parameter_indicies);
+            // }
+        }
+
+        // Save the results and save the circuit data
+        self.results.save(filename)?;
+        return Ok(());
+    }
+
+    fn run_simulations<M: SimulationMethod + Send>(&mut self) -> () {
         // Dimensions of the results
         let results_dim: Vec<usize> =
             Vec::from_iter((*self.sweep_parameters).iter().map(|x| x.values_len()));
@@ -148,94 +201,54 @@ impl Experiment {
         // Make a progress bar to display how fast the experiment is going
         let progress_bar: ProgressBar = ProgressBar::new(num_experiment_iterations as u64);
 
-        // Send the first simulated circuit to the results to save waveform
-        if self.save_waveform {
-            self.results
-                .save_circuit(self.circuit_blueprint.get_circuit());
-        }
+        let mut simulators: Vec<Simulator<M>> =
+            Vec::<Simulator<M>>::with_capacity(num_experiment_iterations);
 
         // Loop the total number of iterations needed to get through all swept values
         for _i in 0..num_experiment_iterations {
-            match self.simulation_settings_blueprint.get_simulation_method() {
-                SimulationMethodType::RKMethod => self.results.add_simulation_result(
-                    &sweep_parameter_indicies,
-                    &mut Simulator::<RKMethod>::simulate_circuit(
-                        self.circuit_blueprint.get_circuit(),
-                        self.qubit_array_blueprint.get_qubit_array(),
-                        self.simulation_settings_blueprint.get_simulation_settings(),
-                        // self.simulation_settings_blueprint
-                        //     .get_reference_frame()
-                        //     .clone(),
-                        // self.simulation_settings_blueprint.get_step_size(),
-                        // self.simulation_settings_blueprint.get_num_samples(),
-                        // self.save_hamiltonians,
-                    ),
-                ),
-                SimulationMethodType::RKVectorizedMethod => self.results.add_simulation_result(
-                    &sweep_parameter_indicies,
-                    &mut Simulator::<RKVectorizedMethod>::simulate_circuit(
-                        self.circuit_blueprint.get_circuit(),
-                        self.qubit_array_blueprint.get_qubit_array(),
-                        self.simulation_settings_blueprint.get_simulation_settings(),
-                        // self.simulation_settings_blueprint
-                        //     .get_reference_frame()
-                        //     .clone(),
-                        // self.simulation_settings_blueprint.get_step_size(),
-                        // self.simulation_settings_blueprint.get_num_samples(),
-                        // self.save_hamiltonians,
-                    ),
-                ),
-                SimulationMethodType::PadeVectorizedMethod => self.results.add_simulation_result(
-                    &sweep_parameter_indicies,
-                    &mut Simulator::<PadeVectorizedMethod>::simulate_circuit(
-                        self.circuit_blueprint.get_circuit(),
-                        self.qubit_array_blueprint.get_qubit_array(),
-                        self.simulation_settings_blueprint.get_simulation_settings(),
-                        // self.simulation_settings_blueprint
-                        //     .get_reference_frame()
-                        //     .clone(),
-                        // self.simulation_settings_blueprint.get_step_size(),
-                        // self.simulation_settings_blueprint.get_num_samples(),
-                        // self.save_hamiltonians,
-                    ),
-                ),
-                SimulationMethodType::PadeStateMethod => self.results.add_simulation_result(
-                    &sweep_parameter_indicies,
-                    &mut Simulator::<PadeStateMethod>::simulate_circuit(
-                        self.circuit_blueprint.get_circuit(),
-                        self.qubit_array_blueprint.get_qubit_array(),
-                        self.simulation_settings_blueprint.get_simulation_settings(),
-                        // self.simulation_settings_blueprint
-                        //     .get_reference_frame()
-                        //     .clone(),
-                        // self.simulation_settings_blueprint.get_step_size(),
-                        // self.simulation_settings_blueprint.get_num_samples(),
-                        // self.save_hamiltonians,
-                    ),
-                ),
-            }
-            // Loop over the indicies of the swept parameters and increase them
-            for j in 0..sweep_parameter_indicies.len() {
-                // Increase the parameter index
-                sweep_parameter_indicies[j] += 1;
-                // If the parameter index that was just increased is the last one for that
-                // parameter then reset it and go onto the next parameter index
-                if sweep_parameter_indicies[j] >= self.sweep_parameters[j].values_len() {
-                    sweep_parameter_indicies[j] = 0;
-                } else {
-                    // If it was not the last one for that parameter then just break and only
-                    // increase that one
-                    break;
-                }
-            }
-            // Update the parameters to set the values at the given indicies
+            simulators.push(Simulator::<M>::new(
+                self.circuit_blueprint.get_circuit(),
+                self.qubit_array_blueprint.get_qubit_array(),
+                self.simulation_settings_blueprint.get_simulation_settings(),
+            ));
+            // Increment and update the parameters to set the values at the given indicies
+            self.increment_sweep_indices(&mut sweep_parameter_indicies);
             self.update_parameters(&sweep_parameter_indicies);
-            progress_bar.inc(1);
         }
-        // Save the results and save the circuit data
-        self.results.save(filename)?;
+        let simulation_results: Vec<M::ResultType> = simulators
+            .into_par_iter()
+            .progress_with(progress_bar.clone())
+            .map(|mut simulator| {
+                return simulator.run();
+            })
+            .collect();
+        let mut sweep_parameter_indicies: Vec<usize> = results_dim.iter().map(|_| 0).collect();
+        for mut result in simulation_results {
+            self.results
+                .add_simulation_result(&sweep_parameter_indicies, &mut result);
+            self.increment_sweep_indices(&mut sweep_parameter_indicies);
+        }
+
         progress_bar.finish();
-        return Ok(());
+        return;
+    }
+
+    fn increment_sweep_indices(&self, sweep_parameter_indicies: &mut Vec<usize>) -> () {
+        // Loop over the indicies of the swept parameters and increase them
+        for j in 0..sweep_parameter_indicies.len() {
+            // Increase the parameter index
+            sweep_parameter_indicies[j] += 1;
+            // If the parameter index that was just increased is the last one for that
+            // parameter then reset it and go onto the next parameter index
+            if sweep_parameter_indicies[j] >= self.sweep_parameters[j].values_len() {
+                sweep_parameter_indicies[j] = 0;
+            } else {
+                // If it was not the last one for that parameter then just break and only
+                // increase that one
+                break;
+            }
+        }
+        return;
     }
 
     /// Update the parameters for the blueprints for a given set of indicies. The indicies

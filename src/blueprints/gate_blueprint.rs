@@ -1,6 +1,8 @@
 use std::collections::HashMap;
 
-use crate::gates::{ATMGate, CPMG, CheckGateName, Constant, Gate, Idle, PiO2X, PiO2Y, PiX, PiY, PiNY};
+use crate::gates::{
+    ATMGate, CPMG, CheckGateName, Constant, Gate, Idle, PiNY, PiO2X, PiO2Y, PiX, PiY,
+};
 
 use crate::experiment::SweepParameter;
 
@@ -54,7 +56,7 @@ impl GateBlueprint {
         return *self.parameters.get(key).unwrap();
     }
     /// Get a Box to a gate object defined by this blueprint
-    pub fn get_gate(&self) -> Box<dyn Gate> {
+    pub fn get_gate(&self) -> Box<dyn Gate + Send> {
         return try_convert_blueprint(self).unwrap();
     }
     /// Update the parameters in this blueprint
@@ -151,9 +153,11 @@ impl From<&GateBlueprint> for CPMG {
 /// Function to try and convert from a blueprint to a Box to a gate object
 /// If it finds a conversion from the blueprint to the gate it returns a Box to the gate if not it
 /// errors and returns back the reference to the blueprint object
-fn try_convert_blueprint_to<T>(blueprint: &GateBlueprint) -> Result<Box<dyn Gate>, &GateBlueprint>
+fn try_convert_blueprint_to<T>(
+    blueprint: &GateBlueprint,
+) -> Result<Box<dyn Gate + Send>, &GateBlueprint>
 where
-    T: Gate + CheckGateName + 'static,
+    T: Gate + CheckGateName + 'static + std::marker::Send,
     for<'a> &'a GateBlueprint: Into<T>,
 {
     if T::check_name(blueprint.get_type()) {
@@ -165,9 +169,9 @@ where
 
 /// Function to try and convert a blueprint object. If it finds a correct conversion it will return
 /// the Box to that Gate otherwise it will return a None object
-fn try_convert_blueprint(mut blueprint: &GateBlueprint) -> Option<Box<dyn Gate>> {
+fn try_convert_blueprint(mut blueprint: &GateBlueprint) -> Option<Box<dyn Gate + Send>> {
     // List of functiosn to try and use to convert to a Gate
-    static DICT_LOADERS: &[fn(&GateBlueprint) -> Result<Box<dyn Gate>, &GateBlueprint>] = &[
+    static DICT_LOADERS: &[fn(&GateBlueprint) -> Result<Box<dyn Gate + Send>, &GateBlueprint>] = &[
         try_convert_blueprint_to::<Idle>,
         try_convert_blueprint_to::<Constant>,
         try_convert_blueprint_to::<PiO2X>,

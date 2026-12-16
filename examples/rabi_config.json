@@ -1,7 +1,7 @@
 {
 	"simulation_settings": {
 		"step_size": 0.05,
-		"num_shots": 10,
+		"num_shots": 200,
 		"num_samples": 1,
 		"method": "PadeState",
 		"frame": "Rotating"
@@ -33,7 +33,7 @@
 				"parameters": {
 					"amplitude": 1,
 					"frequency": 0,
-					"phase": 0,
+					"phase": -1.570796,
 					"duration": { "linspace": [0.1, 8, 160] }
 				}
 			}
@@ -45,11 +45,11 @@
 		{
 			"larmor": {
 				"base_value": 0,
-				"pink_noise_power": 0,
+				"pink_noise_power": 0.5,
 				"white_noise_power": 0
 			},
 			"guess_larmor": 0,
-			"rabi": [0.1, 0.5, 1, 2],
+			"rabi": 1,
 			"decoherence": 0,
 			"init_state": "+z"
 		}
