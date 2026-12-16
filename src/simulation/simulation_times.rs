@@ -41,16 +41,28 @@ impl SimulationTimes {
         }
 
         // Indices in the iteration times for each sample to be saved at
-        let mut sample_indicies: Vec<usize> = vec![];
+        let sample_indicies: Vec<usize>;
 
         if num_samples != 1 {
-            let sample_index_spacing: usize = iteration_times.len() / (num_samples - 1);
-            for i in 0..num_samples - 1 {
-                sample_indicies.push(i * sample_index_spacing);
-            }
+        sample_indicies =
+            Array1::<f64>::linspace(0., (iteration_times.len() - 1) as f64, num_samples)
+                .map(|x| {
+                    return *x as usize;
+                })
+                .to_vec();
+        }
+        else {
+            sample_indicies = vec![iteration_times.len()];
         }
 
-        sample_indicies.push(iteration_times.len());
+        // if num_samples != 1 {
+        //     let sample_index_spacing: usize = iteration_times.len() / (num_samples - 1);
+        //     for i in 0..num_samples - 1 {
+        //         sample_indicies.push(i * sample_index_spacing);
+        //     }
+        // }
+        //
+        // sample_indicies.push(iteration_times.len());
         return SimulationTimes {
             iteration_times: iteration_times,
             sample_indices: sample_indicies,
