@@ -1,60 +1,69 @@
 {
-	"experiment_settings": {
-		"num_threads": 1
-	},
-	"simulation_settings": {
-		"step_size": 0.005,
-		"num_shots": 100,
-		"num_samples": 200,
-		"method": "PadeState",
-		"frame": "Rotating"
-	},
-	"output": {
-		"state": false,
-		"probability": false,
-		"measurement": "-z",
-		"bloch_coords": true,
-		"larmors": false,
-		"times": false,
-		"waveform": false,
-		"hamiltonians": false,
-		"adiabaticity": false,
-		"eigenstates": false
-	},
-	"circuit": { 
-		"gates": [
-			{
-				"name": "Idle",
-				"parameters": { 
-					"duration": 1
+    "experiment_settings": {
+        "num_threads": 8
+    },
+    "simulation_settings": {
+        "step_size": 0.005,
+        "num_shots": 100,
+        "num_samples": 200,
+        "method": "PadeState",
+        "frame": "Rotating"
+    },
+    "output": {
+        "state": false,
+        "probability": false,
+        "measurement": "-z",
+        "bloch_coords": true,
+        "larmors": false,
+        "times": false,
+        "waveform": false,
+        "hamiltonians": false,
+        "adiabaticity": false,
+        "eigenstates": false
+    },
+    "circuit": {
+        "gates": [
+            {
+                "name": "Idle",
+                "parameters": {
+                    "duration": 1
+                }
+            },
+            { "name": "PiO2X" },
+            { "name": "PiX" },
+            { "name": "PiO2Y" },
+            { "name": "PiY" },
+            {
+                "name": "CPMG",
+                "parameters": {
+                    "tau": { "geomspace": [1, 10000, 120] },
+                    "num_pi": [16]
+                }
+            }
+        ],
+        "order": ["PiO2X", "CPMG", "PiO2X"],
+        "guess_rabi": 1
+    },
+    "qubits": [
+        {
+            "larmor": {
+                "base_value": 0,
+                "pink_noise_power": 0.1,
+                "1_f_noise": {
+					"power": 0.1,
+					"exponent": 1,
+					"distribution": "uniform"
+				},
+                "white_noise_power": 0,
+                "white_noise": {
+					"power": 0,
+					"distribution": "uniform"
 				}
-			},
-			{ "name": "PiO2X" },
-			{ "name": "PiX" },
-			{ "name": "PiO2Y" },
-			{ "name": "PiY" },
-			{ 
-				"name": "CPMG",
-				"parameters": { 
-					"tau": { "geomspace": [1, 10000, 120] },
-					"num_pi": { "linspace": [8, 128, 31] }
-				}
-			}
-		],
-		"order": ["PiO2X", "CPMG", "PiO2X"],
-		"guess_rabi": 1
-	},
-	"qubits": [
-		{
-			"larmor": {
-				"base_value": 0,
-				"pink_noise_power": 0.1,
-				"white_noise_power": 0
-			},
-			"guess_larmor": 0,
-			"rabi": 1,
-			"decoherence": 0,
-			"init_state": "+z"
-		}
-	]
+            },
+            "guess_larmor": 0,
+            "rabi": 1,
+            "decoherence": 0,
+            "init_state": "+z"
+        }
+    ]
 }

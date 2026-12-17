@@ -1,6 +1,9 @@
 {
+	"experiment_settings": {
+		"num_threads": 4
+	},
 	"simulation_settings": {
-		"step_size": 0.05,
+		"step_size": 0.001,
 		"num_shots": 200,
 		"num_samples": 1,
 		"method": "PadeState",
