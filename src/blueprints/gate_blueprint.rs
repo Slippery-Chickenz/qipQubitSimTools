@@ -101,7 +101,7 @@ impl From<&GateBlueprint> for PiO2X {
 }
 
 impl From<&GateBlueprint> for PiX {
-    /// Convert from a reference to a gate blueprint to a PiO2X Gate
+    /// Convert from a reference to a gate blueprint to a PiX Gate
     fn from(_blueprint: &GateBlueprint) -> PiX {
         return PiX::new_raw();
     }
@@ -115,14 +115,14 @@ impl From<&GateBlueprint> for PiO2Y {
 }
 
 impl From<&GateBlueprint> for PiY {
-    /// Convert from a reference to a gate blueprint to a PiO2X Gate
+    /// Convert from a reference to a gate blueprint to a PiY Gate
     fn from(_blueprint: &GateBlueprint) -> PiY {
         return PiY::new_raw();
     }
 }
 
 impl From<&GateBlueprint> for PiNY {
-    /// Convert from a reference to a gate blueprint to a PiO2X Gate
+    /// Convert from a reference to a gate blueprint to a PiNY Gate
     fn from(_blueprint: &GateBlueprint) -> PiNY {
         return PiNY::new_raw();
     }
@@ -144,7 +144,7 @@ impl From<&GateBlueprint> for ATMGate {
 }
 
 impl From<&GateBlueprint> for CPMG {
-    /// Convert from a reference to a gate blueprint to an ATM Gate
+    /// Convert from a reference to a gate blueprint to an CPMG Gate
     fn from(blueprint: &GateBlueprint) -> CPMG {
         return CPMG::new_raw(blueprint.get("tau"), blueprint.get("num_pi") as usize);
     }

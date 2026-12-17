@@ -9,7 +9,7 @@ mod simulator;
 
 pub use circuit::Circuit;
 pub use hamiltonians::{Hamiltonian, LabFrame, PulseFrame, ReferenceFrame, RotatingFrame};
-pub use larmor_frequency::LarmorFrequency;
+pub use larmor_frequency::{LarmorFrequency, NoiseDistribution};
 pub use methods::{
     DensityMatrixResult, DensityMatrixVectorResult, PadeStateMethod, PadeVectorizedMethod,
     QubitStateResult, RKMethod, RKVectorizedMethod, SimulationMethod, SimulationResultGetter,

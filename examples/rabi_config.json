@@ -1,10 +1,10 @@
 {
 	"experiment_settings": {
-		"num_threads": 4
+		"num_threads": 8
 	},
 	"simulation_settings": {
-		"step_size": 0.001,
-		"num_shots": 200,
+		"step_size": 0.005,
+		"num_shots": 100,
 		"num_samples": 1,
 		"method": "PadeState",
 		"frame": "Rotating"
@@ -37,7 +37,7 @@
 					"amplitude": 1,
 					"frequency": 0,
 					"phase": -1.570796,
-					"duration": { "linspace": [0.1, 8, 160] }
+					"duration": { "linspace": [0.1, 50, 600] }
 				}
 			}
 		],
@@ -48,8 +48,15 @@
 		{
 			"larmor": {
 				"base_value": 0,
-				"pink_noise_power": 0.5,
-				"white_noise_power": 0
+                "pink_noise": {
+					"power": 0.5,
+					"exponent": 1,
+					"distribution": "gaussian"
+				},
+                "white_noise": {
+					"power": 0,
+					"distribution": "uniform"
+				}
 			},
 			"guess_larmor": 0,
 			"rabi": 1,

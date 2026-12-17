@@ -37,7 +37,7 @@
                 "name": "CPMG",
                 "parameters": {
                     "tau": { "geomspace": [1, 10000, 120] },
-                    "num_pi": [16]
+                    "num_pi": [8, 16, 32, 64, 128]
                 }
             }
         ],
@@ -48,13 +48,11 @@
         {
             "larmor": {
                 "base_value": 0,
-                "pink_noise_power": 0.1,
-                "1_f_noise": {
-					"power": 0.1,
+                "pink_noise": {
+					"power": 0.25,
 					"exponent": 1,
-					"distribution": "uniform"
+					"distribution": "gaussian"
 				},
-                "white_noise_power": 0,
                 "white_noise": {
 					"power": 0,
 					"distribution": "uniform"

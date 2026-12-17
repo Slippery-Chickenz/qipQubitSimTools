@@ -142,18 +142,6 @@ impl Experiment {
     }
     /// Run the experiment defined in this class and save the results to the given filename
     pub fn run_experiment(&mut self, filename: &str) -> Result<()> {
-        // // Dimensions of the results
-        // let results_dim: Vec<usize> =
-        //     Vec::from_iter((*self.sweep_parameters).iter().map(|x| x.values_len()));
-        //
-        // // Number of iterations to go through all the parameters
-        // let num_experiment_iterations: usize = results_dim.iter().product();
-        //
-        // // Vector of the current index for each of the swept parameters
-        // let mut sweep_parameter_indicies: Vec<usize> = results_dim.iter().map(|_| 0).collect();
-        //
-        // // Make a progress bar to display how fast the experiment is going
-        // let progress_bar: ProgressBar = ProgressBar::new(num_experiment_iterations as u64);
 
         // Send the first simulated circuit to the results to save waveform
         if self.save_waveform {
@@ -170,34 +158,6 @@ impl Experiment {
                 self.run_simulations::<PadeVectorizedMethod>()
             }
             SimulationMethodType::PadeStateMethod => self.run_simulations::<PadeStateMethod>(),
-            // let mut simulators: Vec<Simulator<PadeStateMethod>> =
-            //     Vec::<Simulator<PadeStateMethod>>::with_capacity(num_experiment_iterations);
-            //
-            // // Loop the total number of iterations needed to get through all swept values
-            // for _i in 0..num_experiment_iterations {
-            //     simulators.push(Simulator::<PadeStateMethod>::new(
-            //         self.circuit_blueprint.get_circuit(),
-            //         self.qubit_array_blueprint.get_qubit_array(),
-            //         self.simulation_settings_blueprint.get_simulation_settings(),
-            //     ));
-            //     // Increment and update the parameters to set the values at the given indicies
-            //     self.increment_sweep_indices(&mut sweep_parameter_indicies);
-            //     self.update_parameters(&sweep_parameter_indicies);
-            // }
-            // let simulation_results: Vec<QubitStateResult> = simulators
-            //     .into_par_iter()
-            //     .progress_with(progress_bar.clone())
-            //     .map(|mut simulator| {
-            //         return simulator.run();
-            //     })
-            //     .collect();
-            // let mut sweep_parameter_indicies: Vec<usize> =
-            //     results_dim.iter().map(|_| 0).collect();
-            // for mut result in simulation_results {
-            //     self.results
-            //         .add_simulation_result(&sweep_parameter_indicies, &mut result);
-            //     self.increment_sweep_indices(&mut sweep_parameter_indicies);
-            // }
         }
 
         // Save the results and save the circuit data

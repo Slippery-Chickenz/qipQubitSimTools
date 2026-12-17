@@ -91,7 +91,7 @@ impl SweepParameter {
         }
         // If a geomspace is defined
         else if values_map.contains_key("geomspace") {
-            // If it is a logspace then just return a sweep parameter and create the array of
+            // If it is a geomspace then just return a sweep parameter and create the array of
             // values with the ndarray logspace function
             let logspace_args: Vec<f64> =
                 serde_json::from_value(values_map.remove("geomspace").unwrap()).unwrap();

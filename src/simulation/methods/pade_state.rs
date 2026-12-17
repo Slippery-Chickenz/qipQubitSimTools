@@ -29,8 +29,7 @@ impl SimulationMethod for PadeStateMethod {
             let time: f64 = simulation_times.get_iteration_time(t_index);
             let hamiltonain: Array2<Complex64> =
                 T::get_matrix(circuit, qubit_array, time, shot_num, t_index);
-            let evolution_operator: Array2<Complex64> =
-                expm(&(hamiltonain * dt)).0;
+            let evolution_operator: Array2<Complex64> = expm(&(hamiltonain * dt)).0;
             qubit_state = evolution_operator.dot(&qubit_state);
         }
         return qubit_state;
