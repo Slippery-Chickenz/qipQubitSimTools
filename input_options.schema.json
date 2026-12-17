@@ -1,0 +1,1130 @@
+{
+    "$defs": {
+        "ATMGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "enum": [
+                            "max_amplitude",
+                            "max_frequency",
+                            "rise_gradient",
+                            "fall_gradient",
+                            "rise_time",
+                            "fall_time",
+                            "duration"
+                        ]
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "const": "ATM",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "parameters",
+                "name"
+            ],
+            "title": "ATMGate",
+            "type": "object"
+        },
+        "ATMTypedGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "enum": [
+                            "max_amplitude",
+                            "max_frequency",
+                            "rise_gradient",
+                            "fall_gradient",
+                            "rise_time",
+                            "fall_time",
+                            "duration"
+                        ]
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "ATM",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "parameters",
+                "name",
+                "type"
+            ],
+            "title": "ATMTypedGate",
+            "type": "object"
+        },
+        "CPMGGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "enum": [
+                            "tau",
+                            "num_pi"
+                        ]
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "const": "CPMG",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "parameters",
+                "name"
+            ],
+            "title": "CPMGGate",
+            "type": "object"
+        },
+        "CPMGTypedGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "enum": [
+                            "tau",
+                            "num_pi"
+                        ]
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "CPMG",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "parameters",
+                "name",
+                "type"
+            ],
+            "title": "CPMGTypedGate",
+            "type": "object"
+        },
+        "Circuit": {
+            "properties": {
+                "gates": {
+                    "description": "A list of available gates that can be put in `order`.",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/IdleTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/ConstantTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/ATMTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/CPMGTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiO2XTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiXTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiO2YTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiYTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiNYTypedGate"
+                            },
+                            {
+                                "$ref": "#/$defs/IdleGate"
+                            },
+                            {
+                                "$ref": "#/$defs/ConstantGate"
+                            },
+                            {
+                                "$ref": "#/$defs/ATMGate"
+                            },
+                            {
+                                "$ref": "#/$defs/CPMGGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiO2XGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiXGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiO2YGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiYGate"
+                            },
+                            {
+                                "$ref": "#/$defs/PiNYGate"
+                            }
+                        ]
+                    },
+                    "title": "Gates",
+                    "type": "array"
+                },
+                "filename": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "A file that contains additional gate definitions.",
+                    "title": "Filename"
+                },
+                "guess_rabi": {
+                    "$ref": "#/$defs/Parameter"
+                },
+                "order": {
+                    "description": "The order in which to use a gate. Use the `name` of the gate.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Order",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "gates",
+                "guess_rabi",
+                "order"
+            ],
+            "title": "Circuit",
+            "type": "object"
+        },
+        "ConstantGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "enum": [
+                            "amplitude",
+                            "frequency",
+                            "phase",
+                            "duration"
+                        ]
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "const": "Constant",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "parameters",
+                "name"
+            ],
+            "title": "ConstantGate",
+            "type": "object"
+        },
+        "ConstantTypedGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "enum": [
+                            "amplitude",
+                            "frequency",
+                            "phase",
+                            "duration"
+                        ]
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "Constant",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "parameters",
+                "name",
+                "type"
+            ],
+            "title": "ConstantTypedGate",
+            "type": "object"
+        },
+        "Distribution": {
+            "properties": {
+                "id": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "title": "Id"
+                },
+                "distribution": {
+                    "$ref": "#/$defs/DistributionMap"
+                }
+            },
+            "required": [
+                "distribution"
+            ],
+            "title": "Distribution",
+            "type": "object"
+        },
+        "DistributionMap": {
+            "properties": {
+                "type": {
+                    "const": "uniform",
+                    "description": "The type of distribution to sample from.",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "min": {
+                    "description": "The minimum value that the distribution have.",
+                    "title": "Min",
+                    "type": "number"
+                },
+                "max": {
+                    "description": "The maximum value that the distribution have.",
+                    "title": "Max",
+                    "type": "number"
+                },
+                "num_samples": {
+                    "description": "The number of samples to draw from the distribution",
+                    "title": "Num Samples",
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "type",
+                "min",
+                "max",
+                "num_samples"
+            ],
+            "title": "DistributionMap",
+            "type": "object"
+        },
+        "ExperimentSettings": {
+            "properties": {
+                "num_threads": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Number of threads to use for multi-threading.",
+                    "title": "Num Threads"
+                }
+            },
+            "title": "ExperimentSettings",
+            "type": "object"
+        },
+        "GeomSpace": {
+            "properties": {
+                "id": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "title": "Id"
+                },
+                "geomspace": {
+                    "description": "Sweep over numbers that are evenly spaced on a log scale (base 10). Values are in the range start to stop. Format is [start, stop, n_samples].",
+                    "items": {
+                        "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "title": "Geomspace",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "geomspace"
+            ],
+            "title": "GeomSpace",
+            "type": "object"
+        },
+        "IdleGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "const": "duration"
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "const": "Idle",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "parameters",
+                "name"
+            ],
+            "title": "IdleGate",
+            "type": "object"
+        },
+        "IdleTypedGate": {
+            "properties": {
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "const": "duration"
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                },
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "Idle",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "parameters",
+                "name",
+                "type"
+            ],
+            "title": "IdleTypedGate",
+            "type": "object"
+        },
+        "InitState": {
+            "properties": {
+                "+z": {
+                    "$ref": "#/$defs/InitStateItem"
+                },
+                "-z": {
+                    "$ref": "#/$defs/InitStateItem"
+                }
+            },
+            "required": [
+                "+z",
+                "-z"
+            ],
+            "title": "InitState",
+            "type": "object"
+        },
+        "InitStateItem": {
+            "properties": {
+                "real": {
+                    "title": "Real",
+                    "type": "number"
+                },
+                "imag": {
+                    "title": "Imag",
+                    "type": "number"
+                }
+            },
+            "required": [
+                "real",
+                "imag"
+            ],
+            "title": "InitStateItem",
+            "type": "object"
+        },
+        "Larmor": {
+            "properties": {
+                "base_value": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "The base Larmor value. If there is no noise then the Larmor value will always be this number."
+                },
+                "pink_noise": {
+                    "$ref": "#/$defs/PinkNoise",
+                    "description": "1/f^{exponent} noise."
+                },
+                "white_noise": {
+                    "$ref": "#/$defs/WhiteNoise",
+                    "description": "Simple white noise."
+                }
+            },
+            "required": [
+                "base_value",
+                "pink_noise",
+                "white_noise"
+            ],
+            "title": "Larmor",
+            "type": "object"
+        },
+        "LinSpace": {
+            "properties": {
+                "id": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "title": "Id"
+                },
+                "linspace": {
+                    "description": "Sweep over evenly spaced numbers from the specified interval. Format is [start, stop, n_samples].",
+                    "items": {
+                        "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "title": "Linspace",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "linspace"
+            ],
+            "title": "LinSpace",
+            "type": "object"
+        },
+        "LogSpace": {
+            "properties": {
+                "id": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "title": "Id"
+                },
+                "logspace": {
+                    "description": "Sweep over logarithmically spaced numbers (base 10). Values are in the range 10^start to 10^stop. Format is [start, stop, n_samples].",
+                    "items": {
+                        "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "title": "Logspace",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "logspace"
+            ],
+            "title": "LogSpace",
+            "type": "object"
+        },
+        "Output": {
+            "properties": {
+                "waveform": {
+                    "default": false,
+                    "description": "Toggle saving the waveform.",
+                    "title": "Waveform",
+                    "type": "boolean"
+                },
+                "adiabaticity": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Not fully implemented, use with caution",
+                    "title": "Adiabaticity"
+                },
+                "bloch_coords": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At each sample, save the x, y, and z position of the state in the Bloch sphere.",
+                    "title": "Bloch Coords"
+                },
+                "duration": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "For every parameter combination, save the total circuit duration.",
+                    "title": "Duration"
+                },
+                "eigenstate": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At each sample, save the eigenstates and eigenergies (a.k.a corresponding eigenvalues) of the Hamiltonian.",
+                    "title": "Eigenstate"
+                },
+                "hamiltonian": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At each sample, save the Hamiltonian matrix (2x2).",
+                    "title": "Hamiltonian"
+                },
+                "larmor": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At every timestep, save the Larmor frequency. Please be aware that this will save a huge amount of data to disk!",
+                    "title": "Larmor"
+                },
+                "measurement": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "$ref": "#/$defs/State"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At each shot, save a simulated measurement of the qubit.",
+                    "title": "Measurement"
+                },
+                "probability": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "$ref": "#/$defs/State"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At each sample, save the probability that the qubit is in the specified state.",
+                    "title": "Probability"
+                },
+                "state": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At each sample, save the state of the qubit in the z basis",
+                    "title": "State"
+                },
+                "time": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "At each sample, save the timestamp relative to the start of the shot.",
+                    "title": "Time"
+                }
+            },
+            "title": "Output",
+            "type": "object"
+        },
+        "Parameter": {
+            "anyOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "$ref": "#/$defs/SweepParameter"
+                }
+            ]
+        },
+        "PiNYGate": {
+            "properties": {
+                "name": {
+                    "const": "PiNY",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "PiNYGate",
+            "type": "object"
+        },
+        "PiNYTypedGate": {
+            "properties": {
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "PiNY",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "type"
+            ],
+            "title": "PiNYTypedGate",
+            "type": "object"
+        },
+        "PiO2XGate": {
+            "properties": {
+                "name": {
+                    "const": "PiO2X",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "PiO2XGate",
+            "type": "object"
+        },
+        "PiO2XTypedGate": {
+            "properties": {
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "PiO2X",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "type"
+            ],
+            "title": "PiO2XTypedGate",
+            "type": "object"
+        },
+        "PiO2YGate": {
+            "properties": {
+                "name": {
+                    "const": "PiO2Y",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "PiO2YGate",
+            "type": "object"
+        },
+        "PiO2YTypedGate": {
+            "properties": {
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "PiO2Y",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "type"
+            ],
+            "title": "PiO2YTypedGate",
+            "type": "object"
+        },
+        "PiXGate": {
+            "properties": {
+                "name": {
+                    "const": "PiX",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "PiXGate",
+            "type": "object"
+        },
+        "PiXTypedGate": {
+            "properties": {
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "PiX",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "type"
+            ],
+            "title": "PiXTypedGate",
+            "type": "object"
+        },
+        "PiYGate": {
+            "properties": {
+                "name": {
+                    "const": "PiY",
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "default": null,
+                    "title": "Type",
+                    "type": "null"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "PiYGate",
+            "type": "object"
+        },
+        "PiYTypedGate": {
+            "properties": {
+                "name": {
+                    "title": "Name",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "PiY",
+                    "title": "Type",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "type"
+            ],
+            "title": "PiYTypedGate",
+            "type": "object"
+        },
+        "PinkNoise": {
+            "properties": {
+                "exponent": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "The exponent of the frequency. e.g. `1/f^{exponent}"
+                }
+            },
+            "required": [
+                "exponent"
+            ],
+            "title": "PinkNoise",
+            "type": "object"
+        },
+        "Qubit": {
+            "properties": {
+                "larmor": {
+                    "$ref": "#/$defs/Larmor"
+                },
+                "guess_larmor": {
+                    "$ref": "#/$defs/Parameter"
+                },
+                "decoherence": {
+                    "$ref": "#/$defs/Parameter"
+                },
+                "init_state": {
+                    "$ref": "#/$defs/State"
+                },
+                "rabi": {
+                    "$ref": "#/$defs/Parameter"
+                }
+            },
+            "required": [
+                "larmor",
+                "guess_larmor",
+                "decoherence",
+                "init_state",
+                "rabi"
+            ],
+            "title": "Qubit",
+            "type": "object"
+        },
+        "SimulationSettings": {
+            "properties": {
+                "step_size": {
+                    "description": "The duration (in nanoseconds) of a single step.",
+                    "title": "Step Size",
+                    "type": "number"
+                },
+                "num_samples": {
+                    "description": "The number of samples to draw per shot.",
+                    "title": "Num Samples",
+                    "type": "integer"
+                },
+                "num_shots": {
+                    "description": "The number of times to perform a simulation at each sweep value.",
+                    "title": "Num Shots",
+                    "type": "integer"
+                },
+                "method": {
+                    "description": "The computational method to generate the time evolution matrix. RK stands for Runge-Kutta. (PadeState is likely the fastest)",
+                    "enum": [
+                        "RK",
+                        "RKVectorized",
+                        "PadeVectorized",
+                        "PadeState"
+                    ],
+                    "title": "Method",
+                    "type": "string"
+                },
+                "frame": {
+                    "description": "The reference frame to use for the simulations.",
+                    "enum": [
+                        "Lab",
+                        "Rotating",
+                        "Pulse"
+                    ],
+                    "title": "Frame",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "step_size",
+                "num_samples",
+                "num_shots",
+                "method",
+                "frame"
+            ],
+            "title": "SimulationSettings",
+            "type": "object"
+        },
+        "State": {
+            "anyOf": [
+                {
+                    "enum": [
+                        "+x",
+                        "-x",
+                        "+y",
+                        "-y",
+                        "+z",
+                        "-z"
+                    ],
+                    "type": "string"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/InitState"
+                    },
+                    "propertyNames": {
+                        "const": "init_state"
+                    },
+                    "type": "object"
+                }
+            ]
+        },
+        "SweepParameter": {
+            "anyOf": [
+                {
+                    "items": {
+                        "type": "number"
+                    },
+                    "type": "array"
+                },
+                {
+                    "$ref": "#/$defs/Distribution"
+                },
+                {
+                    "$ref": "#/$defs/LinSpace"
+                },
+                {
+                    "$ref": "#/$defs/LogSpace"
+                },
+                {
+                    "$ref": "#/$defs/GeomSpace"
+                }
+            ]
+        },
+        "WhiteNoise": {
+            "properties": {},
+            "title": "WhiteNoise",
+            "type": "object"
+        }
+    },
+    "properties": {
+        "experiment_settings": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/ExperimentSettings"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "default": null
+        },
+        "simulation_settings": {
+            "$ref": "#/$defs/SimulationSettings"
+        },
+        "output": {
+            "$ref": "#/$defs/Output"
+        },
+        "circuit": {
+            "$ref": "#/$defs/Circuit"
+        },
+        "qubits": {
+            "items": {
+                "$ref": "#/$defs/Qubit"
+            },
+            "title": "Qubits",
+            "type": "array"
+        }
+    },
+    "required": [
+        "simulation_settings",
+        "output",
+        "circuit",
+        "qubits"
+    ],
+    "title": "InputOptions",
+    "type": "object"
+}
