@@ -1,4 +1,5 @@
 use std::rc::Rc;
+use std::str::FromStr;
 
 use super::SweepParameter;
 use crate::simulation::{Circuit, SimulationResultGetter};
@@ -15,6 +16,8 @@ use super::result_types::StateResults;
 use super::result_types::TimeResults;
 use super::waveform_saver::WaveformSaver;
 
+use hdf5::types::VarLenAscii;
+use hdf5::types::VarLenUnicode;
 use hdf5::{Group, Result};
 use serde_json::{Map, Value};
 
@@ -38,6 +41,7 @@ pub struct ExperimentResults {
     results: Vec<Box<dyn ExperimentResult>>,
     sweep_parameters: Rc<Vec<SweepParameter>>,
     waveform_saver: Option<WaveformSaver>,
+    input_json: String,
 }
 
 impl ExperimentResults {
@@ -46,6 +50,7 @@ impl ExperimentResults {
         sweep_parameters: Rc<Vec<SweepParameter>>,
         num_samples: usize,
         num_shots: usize,
+        input_json: String,
     ) -> (ExperimentResults, bool, bool, bool) {
         // Vector to hold the dimensions of the results
         let results_dim: Vec<usize> =
@@ -91,6 +96,7 @@ impl ExperimentResults {
                 results: results,
                 sweep_parameters: sweep_parameters,
                 waveform_saver: Option::None,
+                input_json: input_json
             },
             save_hamiltonians,
             save_waveform,
@@ -208,6 +214,12 @@ impl ExperimentResults {
     pub fn save(&self, filename: &str) -> Result<()> {
         // Open an HDF5 file under the given name
         let file = hdf5::File::create(filename.to_string() + ".h5")?;
+
+        // Save the input json as a string into the hdf5 file
+        let json_as_unicode: VarLenAscii = VarLenAscii::from_ascii(&self.input_json).unwrap();
+        let json_input_ds = file.new_dataset::<VarLenAscii>().create("Input").unwrap();
+        json_input_ds.write_scalar(&json_as_unicode)?;
+
 
         // Loop through all the results and save them and collect the duration of all of them
         let results_group: Group = file.create_group("results")?;

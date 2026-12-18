@@ -58,11 +58,16 @@ impl Experiment {
         let reader: BufReader<fs::File> = BufReader::new(file);
 
         // Json values read in from the file
-        let json_values: Map<String, Value> = serde_json::from_reader(reader)?; //.unwrap();
-        return Ok(Experiment::from_json(json_values));
+        let json_value: Value = serde_json::from_reader(reader)?; //.unwrap();
+        return Ok(Experiment::from_json(json_value));
     }
     /// Get an experiment object from a map of strings to json values
-    pub fn from_json(mut json_values: Map<String, Value>) -> Experiment {
+    pub fn from_json(json_value: Value) -> Experiment {
+
+        let json_string: String = serde_json::to_string_pretty(&json_value).unwrap();
+        
+        let mut json_values: Map<String, Value> = serde_json::from_value(json_value).unwrap();
+
         // Get the experiment settings
         let mut num_threads: Option<u32> = None;
         if json_values.contains_key("experiment_settings") {
@@ -125,6 +130,7 @@ impl Experiment {
             Rc::clone(&rc_sweep_parameters),
             simulation_settings_blueprint.get_num_samples(),
             simulation_settings_blueprint.get_num_shots(),
+            json_string,
         );
 
         simulation_settings_blueprint.save_hamiltonians(save_hamiltonians);
