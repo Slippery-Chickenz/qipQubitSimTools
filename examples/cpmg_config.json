@@ -5,7 +5,7 @@
     "simulation_settings": {
         "step_size": 0.005,
         "num_shots": 100,
-        "num_samples": 200,
+        "num_samples": 100,
         "method": "PadeState",
         "frame": "Rotating"
     },
@@ -23,26 +23,17 @@
     },
     "circuit": {
         "gates": [
+            { "type": "PiO2X" },
             {
-                "name": "Idle",
+                "type": "CPMG",
                 "parameters": {
-                    "duration": 1
-                }
-            },
-            { "name": "PiO2X" },
-            { "name": "PiX" },
-            { "name": "PiO2Y" },
-            { "name": "PiY" },
-            {
-                "name": "CPMG",
-                "parameters": {
-                    "tau": { "geomspace": [1, 10000, 120] },
-                    "num_pi": [8, 16, 32, 64, 128]
+                    "tau": { "geomspace": [0.1, 10000, 150] },
+                    "num_pi": [8]
                 }
             }
         ],
         "order": ["PiO2X", "CPMG", "PiO2X"],
-        "guess_rabi": 1
+        "guess_rabi": 0.15
     },
     "qubits": [
         {
@@ -59,7 +50,7 @@
 				}
             },
             "guess_larmor": 0,
-            "rabi": 1,
+            "rabi": 0.15,
             "decoherence": 0,
             "init_state": "+z"
         }

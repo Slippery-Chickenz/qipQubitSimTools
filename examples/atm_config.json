@@ -1,8 +1,10 @@
 {
+    "experiment_settings": {
+        "num_threads": 8
+    },
 	"simulation_settings": {
 		"step_size": 0.02,
 		"num_shots": 10,
-		"unum_shots": 1,
 		"num_samples": 200,
 		"method": "PadeState",
 		"frame": "Pulse"
@@ -22,7 +24,7 @@
 	"circuit": { 
 		"gates": [
 			{
-				"name": "ATMGate",
+				"type": "ATMGate",
 				"parameters": {
 					"rise_time": 5,
 					"fall_time": 18,
@@ -34,16 +36,25 @@
 				}
 			}
 		],
-		"order": ["ATMGate"]
+		"order": ["ATMGate"],
+        "guess_rabi": 1
 	},
 	"qubits": [ 
 		{
-			"larmor": {
-				"base_value": 0,
-				"pink_noise_power": 0.0,
-				"white_noise_power": 0
-			},
+            "larmor": {
+                "base_value": 0,
+                "pink_noise": {
+					"power": 0,
+					"exponent": 1,
+					"distribution": "gaussian"
+				},
+                "white_noise": {
+					"power": 0,
+					"distribution": "uniform"
+				}
+            },
 			"guess_larmor": { "linspace" : [-1.4, 1.4, 500] },
+            "rabi": 1,
 			"decoherence": 0,
 			"init_state": "+z"
 		}

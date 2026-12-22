@@ -62,16 +62,19 @@ impl CircuitBlueprint {
                 .unwrap()
                 .iter_mut()
         {
+
+            let gate_type: String = serde_json::from_value(gate_values.remove("type").unwrap()).unwrap();
+
             // String representing the name of the gate
-            let gate_name: String =
-                serde_json::from_value(gate_values.remove("name").unwrap()).unwrap();
+            // let gate_name: String =
+            //     serde_json::from_value(gate_values.remove("name").unwrap()).unwrap();
 
             // String representing the type of gate to add if there is no type specified then assume
             // it is the same as the name
-            let gate_type: String = if gate_values.contains_key("type") {
-                serde_json::from_value(gate_values.remove("type").unwrap()).unwrap()
+            let gate_name: String = if gate_values.contains_key("name") {
+                serde_json::from_value(gate_values.remove("name").unwrap()).unwrap()
             } else {
-                gate_name.clone()
+                gate_type.clone()
             };
 
             let gate_data: Map<String, Value> =

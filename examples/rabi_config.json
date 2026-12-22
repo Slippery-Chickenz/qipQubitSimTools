@@ -3,8 +3,8 @@
 		"num_threads": 8
 	},
 	"simulation_settings": {
-		"step_size": 0.005,
-		"num_shots": 100,
+		"step_size": 0.001,
+		"num_shots": 20,
 		"num_samples": 1,
 		"method": "PadeState",
 		"frame": "Rotating"
@@ -24,20 +24,12 @@
 	"circuit": { 
 		"gates": [
 			{
-				"name": "Idle",
-				"parameters": { 
-					"duration": 0 
-				}
-			},
-			{ "name": "PiO2X" },
-			{ "name": "PiO2Y" },
-			{
-				"name": "Constant",
+				"type": "Constant",
 				"parameters": {
 					"amplitude": 1,
 					"frequency": 0,
 					"phase": -1.570796,
-					"duration": { "linspace": [0.1, 50, 600] }
+					"duration": { "linspace": [0.6, 10, 300] }
 				}
 			}
 		],
@@ -49,7 +41,7 @@
 			"larmor": {
 				"base_value": 0,
                 "pink_noise": {
-					"power": 0.5,
+					"power": 0.4,
 					"exponent": 1,
 					"distribution": "gaussian"
 				},

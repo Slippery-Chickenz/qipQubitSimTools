@@ -85,7 +85,6 @@ type SweepParameter = list[float] | Distribution | LinSpace | LogSpace | GeomSpa
 
 type Parameter = float | SweepParameter
 
-
 type GateType = Literal[
     "Idle",
     "Constant",
@@ -97,7 +96,6 @@ type GateType = Literal[
     "ATMGate",
     "CPMG",
 ]
-
 
 class Gate(BaseModel):
     # If the name is a gate type this is assumed

@@ -1,4 +1,7 @@
 {
+	"experiment_settings": {
+		"num_threads": 8
+	},
 	"simulation_settings": {
 		"step_size": 0.1,
 		"num_shots": 100,
@@ -20,11 +23,11 @@
 	"circuit": { 
 		"gates": [
 			{
-				"name": "Idle",
+				"type": "Idle",
 				"parameters": { "duration": { "linspace": [0, 8, 50] } }
 			},
-			{ "name": "PiO2X" },
-			{ "name": "PiO2Y" }
+			{ "type": "PiO2X" },
+			{ "type": "PiO2Y" }
 		],
 		"order": ["PiO2X", "Idle", "PiO2Y"],
 		"guess_rabi": 1
@@ -33,8 +36,15 @@
 		{
 			"larmor": {
 				"base_value": 0,
-				"pink_noise_power": 0.1,
-				"white_noise_power": 0
+                "pink_noise": {
+					"power": 0.5,
+					"exponent": 1,
+					"distribution": "gaussian"
+				},
+                "white_noise": {
+					"power": 0,
+					"distribution": "uniform"
+				}
 			},
 			"guess_larmor": { "linspace" : [-1, 1, 50] },
 			"rabi": 1,
