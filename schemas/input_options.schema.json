@@ -1,7 +1,25 @@
 {
     "$defs": {
-        "ATMGate": {
+        "ATM": {
             "properties": {
+                "name": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the gate.",
+                    "title": "Name"
+                },
+                "type": {
+                    "const": "ATM",
+                    "title": "Type",
+                    "type": "string"
+                },
                 "parameters": {
                     "additionalProperties": {
                         "$ref": "#/$defs/Parameter"
@@ -19,65 +37,35 @@
                     },
                     "title": "Parameters",
                     "type": "object"
-                },
+                }
+            },
+            "required": [
+                "type",
+                "parameters"
+            ],
+            "title": "ATM",
+            "type": "object"
+        },
+        "CPMG": {
+            "properties": {
                 "name": {
-                    "const": "ATM",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
-                    "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "parameters",
-                "name"
-            ],
-            "title": "ATMGate",
-            "type": "object"
-        },
-        "ATMTypedGate": {
-            "properties": {
-                "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "enum": [
-                            "max_amplitude",
-                            "max_frequency",
-                            "rise_gradient",
-                            "fall_gradient",
-                            "rise_time",
-                            "fall_time",
-                            "duration"
-                        ]
-                    },
-                    "title": "Parameters",
-                    "type": "object"
-                },
-                "name": {
-                    "title": "Name",
-                    "type": "string"
+                    "description": "Label for the gate.",
+                    "title": "Name"
                 },
                 "type": {
-                    "const": "ATM",
+                    "const": "CPMG",
                     "title": "Type",
                     "type": "string"
-                }
-            },
-            "required": [
-                "parameters",
-                "name",
-                "type"
-            ],
-            "title": "ATMTypedGate",
-            "type": "object"
-        },
-        "CPMGGate": {
-            "properties": {
+                },
                 "parameters": {
                     "additionalProperties": {
                         "$ref": "#/$defs/Parameter"
@@ -90,56 +78,13 @@
                     },
                     "title": "Parameters",
                     "type": "object"
-                },
-                "name": {
-                    "const": "CPMG",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
-                    "default": null,
-                    "title": "Type",
-                    "type": "null"
                 }
             },
             "required": [
-                "parameters",
-                "name"
+                "type",
+                "parameters"
             ],
-            "title": "CPMGGate",
-            "type": "object"
-        },
-        "CPMGTypedGate": {
-            "properties": {
-                "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "enum": [
-                            "tau",
-                            "num_pi"
-                        ]
-                    },
-                    "title": "Parameters",
-                    "type": "object"
-                },
-                "name": {
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
-                    "const": "CPMG",
-                    "title": "Type",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "parameters",
-                "name",
-                "type"
-            ],
-            "title": "CPMGTypedGate",
+            "title": "CPMG",
             "type": "object"
         },
         "Circuit": {
@@ -147,62 +92,7 @@
                 "gates": {
                     "description": "A list of available gates that can be put in `order`.",
                     "items": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/IdleTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/ConstantTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/ATMTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/CPMGTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiO2XTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiXTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiO2YTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiYTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiNYTypedGate"
-                            },
-                            {
-                                "$ref": "#/$defs/IdleGate"
-                            },
-                            {
-                                "$ref": "#/$defs/ConstantGate"
-                            },
-                            {
-                                "$ref": "#/$defs/ATMGate"
-                            },
-                            {
-                                "$ref": "#/$defs/CPMGGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiO2XGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiXGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiO2YGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiYGate"
-                            },
-                            {
-                                "$ref": "#/$defs/PiNYGate"
-                            }
-                        ]
+                        "$ref": "#/$defs/Gates"
                     },
                     "title": "Gates",
                     "type": "array"
@@ -240,43 +130,26 @@
             "title": "Circuit",
             "type": "object"
         },
-        "ConstantGate": {
+        "Constant": {
             "properties": {
-                "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "enum": [
-                            "amplitude",
-                            "frequency",
-                            "phase",
-                            "duration"
-                        ]
-                    },
-                    "title": "Parameters",
-                    "type": "object"
-                },
                 "name": {
-                    "const": "Constant",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
+                    "description": "Label for the gate.",
+                    "title": "Name"
+                },
+                "type": {
+                    "const": "Constant",
                     "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "parameters",
-                "name"
-            ],
-            "title": "ConstantGate",
-            "type": "object"
-        },
-        "ConstantTypedGate": {
-            "properties": {
+                    "type": "string"
+                },
                 "parameters": {
                     "additionalProperties": {
                         "$ref": "#/$defs/Parameter"
@@ -291,23 +164,13 @@
                     },
                     "title": "Parameters",
                     "type": "object"
-                },
-                "name": {
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
-                    "const": "Constant",
-                    "title": "Type",
-                    "type": "string"
                 }
             },
             "required": [
-                "parameters",
-                "name",
-                "type"
+                "type",
+                "parameters"
             ],
-            "title": "ConstantTypedGate",
+            "title": "Constant",
             "type": "object"
         },
         "Distribution": {
@@ -387,6 +250,51 @@
             "title": "ExperimentSettings",
             "type": "object"
         },
+        "Gates": {
+            "discriminator": {
+                "mapping": {
+                    "ATM": "#/$defs/ATM",
+                    "CPMG": "#/$defs/CPMG",
+                    "Constant": "#/$defs/Constant",
+                    "Idle": "#/$defs/Idle",
+                    "PiNY": "#/$defs/PiNY",
+                    "PiO2X": "#/$defs/PiO2X",
+                    "PiO2Y": "#/$defs/PiO2Y",
+                    "PiX": "#/$defs/PiX",
+                    "PiY": "#/$defs/PiY"
+                },
+                "propertyName": "type"
+            },
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/Idle"
+                },
+                {
+                    "$ref": "#/$defs/Constant"
+                },
+                {
+                    "$ref": "#/$defs/ATM"
+                },
+                {
+                    "$ref": "#/$defs/CPMG"
+                },
+                {
+                    "$ref": "#/$defs/PiO2X"
+                },
+                {
+                    "$ref": "#/$defs/PiX"
+                },
+                {
+                    "$ref": "#/$defs/PiO2Y"
+                },
+                {
+                    "$ref": "#/$defs/PiY"
+                },
+                {
+                    "$ref": "#/$defs/PiNY"
+                }
+            ]
+        },
         "GeomSpace": {
             "properties": {
                 "id": {
@@ -419,38 +327,26 @@
             "title": "GeomSpace",
             "type": "object"
         },
-        "IdleGate": {
+        "Idle": {
             "properties": {
-                "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "const": "duration"
-                    },
-                    "title": "Parameters",
-                    "type": "object"
-                },
                 "name": {
-                    "const": "Idle",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
+                    "description": "Label for the gate.",
+                    "title": "Name"
+                },
+                "type": {
+                    "const": "Idle",
                     "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "parameters",
-                "name"
-            ],
-            "title": "IdleGate",
-            "type": "object"
-        },
-        "IdleTypedGate": {
-            "properties": {
+                    "type": "string"
+                },
                 "parameters": {
                     "additionalProperties": {
                         "$ref": "#/$defs/Parameter"
@@ -460,23 +356,13 @@
                     },
                     "title": "Parameters",
                     "type": "object"
-                },
-                "name": {
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
-                    "const": "Idle",
-                    "title": "Type",
-                    "type": "string"
                 }
             },
             "required": [
-                "parameters",
-                "name",
-                "type"
+                "type",
+                "parameters"
             ],
-            "title": "IdleTypedGate",
+            "title": "Idle",
             "type": "object"
         },
         "InitState": {
@@ -673,7 +559,7 @@
                     "description": "At each sample, save the Hamiltonian matrix (2x2).",
                     "title": "Hamiltonian"
                 },
-                "larmor": {
+                "larmors": {
                     "anyOf": [
                         {
                             "type": "boolean"
@@ -684,7 +570,7 @@
                     ],
                     "default": null,
                     "description": "At every timestep, save the Larmor frequency. Please be aware that this will save a huge amount of data to disk!",
-                    "title": "Larmor"
+                    "title": "Larmors"
                 },
                 "measurement": {
                     "anyOf": [
@@ -758,30 +644,20 @@
                 }
             ]
         },
-        "PiNYGate": {
+        "PiNY": {
             "properties": {
                 "name": {
-                    "const": "PiNY",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
-                    "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "name"
-            ],
-            "title": "PiNYGate",
-            "type": "object"
-        },
-        "PiNYTypedGate": {
-            "properties": {
-                "name": {
-                    "title": "Name",
-                    "type": "string"
+                    "description": "Label for the gate.",
+                    "title": "Name"
                 },
                 "type": {
                     "const": "PiNY",
@@ -790,36 +666,25 @@
                 }
             },
             "required": [
-                "name",
                 "type"
             ],
-            "title": "PiNYTypedGate",
+            "title": "PiNY",
             "type": "object"
         },
-        "PiO2XGate": {
+        "PiO2X": {
             "properties": {
                 "name": {
-                    "const": "PiO2X",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
-                    "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "name"
-            ],
-            "title": "PiO2XGate",
-            "type": "object"
-        },
-        "PiO2XTypedGate": {
-            "properties": {
-                "name": {
-                    "title": "Name",
-                    "type": "string"
+                    "description": "Label for the gate.",
+                    "title": "Name"
                 },
                 "type": {
                     "const": "PiO2X",
@@ -828,36 +693,25 @@
                 }
             },
             "required": [
-                "name",
                 "type"
             ],
-            "title": "PiO2XTypedGate",
+            "title": "PiO2X",
             "type": "object"
         },
-        "PiO2YGate": {
+        "PiO2Y": {
             "properties": {
                 "name": {
-                    "const": "PiO2Y",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
-                    "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "name"
-            ],
-            "title": "PiO2YGate",
-            "type": "object"
-        },
-        "PiO2YTypedGate": {
-            "properties": {
-                "name": {
-                    "title": "Name",
-                    "type": "string"
+                    "description": "Label for the gate.",
+                    "title": "Name"
                 },
                 "type": {
                     "const": "PiO2Y",
@@ -866,36 +720,25 @@
                 }
             },
             "required": [
-                "name",
                 "type"
             ],
-            "title": "PiO2YTypedGate",
+            "title": "PiO2Y",
             "type": "object"
         },
-        "PiXGate": {
+        "PiX": {
             "properties": {
                 "name": {
-                    "const": "PiX",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
-                    "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "name"
-            ],
-            "title": "PiXGate",
-            "type": "object"
-        },
-        "PiXTypedGate": {
-            "properties": {
-                "name": {
-                    "title": "Name",
-                    "type": "string"
+                    "description": "Label for the gate.",
+                    "title": "Name"
                 },
                 "type": {
                     "const": "PiX",
@@ -904,36 +747,25 @@
                 }
             },
             "required": [
-                "name",
                 "type"
             ],
-            "title": "PiXTypedGate",
+            "title": "PiX",
             "type": "object"
         },
-        "PiYGate": {
+        "PiY": {
             "properties": {
                 "name": {
-                    "const": "PiY",
-                    "title": "Name",
-                    "type": "string"
-                },
-                "type": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "default": null,
-                    "title": "Type",
-                    "type": "null"
-                }
-            },
-            "required": [
-                "name"
-            ],
-            "title": "PiYGate",
-            "type": "object"
-        },
-        "PiYTypedGate": {
-            "properties": {
-                "name": {
-                    "title": "Name",
-                    "type": "string"
+                    "description": "Label for the gate.",
+                    "title": "Name"
                 },
                 "type": {
                     "const": "PiY",
@@ -942,10 +774,9 @@
                 }
             },
             "required": [
-                "name",
                 "type"
             ],
-            "title": "PiYTypedGate",
+            "title": "PiY",
             "type": "object"
         },
         "PinkNoise": {

@@ -8,7 +8,8 @@
 from __future__ import annotations
 
 import json
-from typing import Literal, TypedDict
+from pathlib import Path
+from typing import Annotated, Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
@@ -98,50 +99,25 @@ type GateType = Literal[
 ]
 
 class Gate(BaseModel):
-    # If the name is a gate type this is assumed
-    name: GateType = Field(
-        ...,
-        description=(
-            "Label for the gate. "
-            "If this is not one of the enumerated gate types, you must provide `type`."
-        ),
-    )
-
-
-class TypedGate(BaseModel):
-    # If the type is provided the name doesn't matter
-    name: str = Field(..., description="Label for the gate.")
+    name: str | None = Field(None, description="Label for the gate.")
     type: GateType = Field(..., description="One of the enumerated gate types.")
 
 
-class Idle:
+class Idle(Gate):
+    type: Literal["Idle"]
     parameters: dict[Literal["duration"], Parameter]
 
-class IdleGate(Gate, Idle):
-    name: Literal["Idle"]
-    type: None = None
 
-class IdleTypedGate(TypedGate, Idle):
-    name: str
-    type: Literal["Idle"]
-
-
-class Constant:
+class Constant(Gate):
+    type: Literal["Constant"]
     parameters: dict[
         Literal["amplitude", "frequency", "phase", "duration"],
         Parameter,
     ]
 
-class ConstantGate(Gate, Constant):
-    name: Literal["Constant"]
-    type: None = None
 
-class ConstantTypedGate(TypedGate, Constant):
-    name: str
-    type: Literal["Constant"]
-
-
-class ATM:
+class ATM(Gate):
+    type: Literal["ATM"]
     parameters: dict[
         Literal[
             "max_amplitude",
@@ -155,66 +131,36 @@ class ATM:
         Parameter,
     ]
 
-class ATMGate(Gate, ATM):
-    name: Literal["ATM"]
-    type: None = None
 
-class ATMTypedGate(TypedGate, ATM):
-    name: str
-    type: Literal["ATM"]
-
-
-class CPMG:
+class CPMG(Gate):
+    type: Literal["CPMG"]
     parameters: dict[Literal["tau", "num_pi"], Parameter]
 
-class CPMGGate(Gate, CPMG):
-    name: Literal["CPMG"]
-    type: None = None
 
-class CPMGTypedGate(TypedGate, CPMG):
-    name: str
-    type: Literal["CPMG"]
-
-
-class PiO2XGate(Gate):
-    name: Literal["PiO2X"]
-    type: None = None
-
-class PiO2XTypedGate(TypedGate):
-    name: str
+class PiO2X(Gate):
     type: Literal["PiO2X"]
 
-class PiXGate(Gate):
-    name: Literal["PiX"]
-    type: None = None
 
-class PiXTypedGate(TypedGate):
-    name: str
+class PiX(Gate):
     type: Literal["PiX"]
 
-class PiO2YGate(Gate):
-    name: Literal["PiO2Y"]
-    type: None = None
 
-class PiO2YTypedGate(TypedGate):
-    name: str
+class PiO2Y(Gate):
     type: Literal["PiO2Y"]
 
-class PiYGate(Gate):
-    name: Literal["PiY"]
-    type: None = None
 
-class PiYTypedGate(TypedGate):
-    name: str
+class PiY(Gate):
     type: Literal["PiY"]
 
-class PiNYGate(Gate):
-    name: Literal["PiNY"]
-    type: None = None
 
-class PiNYTypedGate(TypedGate):
-    name: str
+class PiNY(Gate):
     type: Literal["PiNY"]
+
+
+type Gates = Annotated[
+    Idle | Constant | ATM | CPMG | PiO2X | PiX | PiO2Y | PiY | PiNY,
+    Field(discriminator="type")
+]
 
 
 class SimulationSettings(BaseModel):
@@ -283,7 +229,7 @@ class Output(BaseModel):
         None,
         description="At each sample, save the Hamiltonian matrix (2x2).",
     )
-    larmor: bool | None = Field(
+    larmors: bool | None = Field(
         None,
         description=(
             "At every timestep, save the Larmor frequency. "
@@ -351,26 +297,9 @@ class Qubit(BaseModel):
 
 
 class Circuit(BaseModel):
-    gates: list[
-        IdleTypedGate
-        | ConstantTypedGate
-        | ATMTypedGate
-        | CPMGTypedGate
-        | PiO2XTypedGate
-        | PiXTypedGate
-        | PiO2YTypedGate
-        | PiYTypedGate
-        | PiNYTypedGate
-        | IdleGate
-        | ConstantGate
-        | ATMGate
-        | CPMGGate
-        | PiO2XGate
-        | PiXGate
-        | PiO2YGate
-        | PiYGate
-        | PiNYGate
-    ] = Field(..., description="A list of available gates that can be put in `order`.")
+    gates: list[Gates] = Field(
+        ..., description="A list of available gates that can be put in `order`."
+    )
     filename: str | None = Field(
         None,
         description="A file that contains additional gate definitions.",
@@ -392,6 +321,6 @@ class InputOptions(BaseModel):
 
 if __name__ == "__main__":
     input_options_schema = InputOptions.model_json_schema()
-    with open("input_options.schema.json", "w") as handle:
+    with open(Path(__file__).parent / "input_options.schema.json", "w") as handle:
         handle.write(json.dumps(input_options_schema, indent=4))
         handle.write("\n")
