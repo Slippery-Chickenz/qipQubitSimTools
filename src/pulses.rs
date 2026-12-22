@@ -1,8 +1,10 @@
 pub mod constant;
+pub mod gaussian;
 pub mod ramp;
 pub mod tangent;
 
 pub use constant::Constant;
+pub use gaussian::GaussianPulse;
 pub use ramp::Ramp;
 pub use tangent::Tangent;
 

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use crate::gates::{
-    ATMGate, CPMG, CheckGateName, Constant, Gate, Idle, PiNY, PiO2X, PiO2Y, PiX, PiY,
+    ATMGate, CPMG, CheckGateName, Constant, GaussianGate, Gate, Idle, PiNY, PiO2X, PiO2Y, PiX, PiY,
 };
 
 use crate::experiment::SweepParameter;
@@ -93,6 +93,18 @@ impl From<&GateBlueprint> for Constant {
     }
 }
 
+impl From<&GateBlueprint> for GaussianGate {
+    /// Convert from a reference to a gate blueprint to a Constant gate
+    fn from(blueprint: &GateBlueprint) -> GaussianGate {
+        return GaussianGate::new_raw(
+            blueprint.get("peak_amplitude"),
+            blueprint.get("frequency"),
+            blueprint.get("phase"),
+            blueprint.get("duration"),
+        );
+    }
+}
+
 impl From<&GateBlueprint> for PiO2X {
     /// Convert from a reference to a gate blueprint to a PiO2X Gate
     fn from(_blueprint: &GateBlueprint) -> PiO2X {
@@ -174,6 +186,7 @@ fn try_convert_blueprint(mut blueprint: &GateBlueprint) -> Option<Box<dyn Gate +
     static DICT_LOADERS: &[fn(&GateBlueprint) -> Result<Box<dyn Gate + Send>, &GateBlueprint>] = &[
         try_convert_blueprint_to::<Idle>,
         try_convert_blueprint_to::<Constant>,
+        try_convert_blueprint_to::<GaussianGate>,
         try_convert_blueprint_to::<PiO2X>,
         try_convert_blueprint_to::<PiX>,
         try_convert_blueprint_to::<PiO2Y>,

@@ -1,5 +1,6 @@
 pub mod atm_gate;
 pub mod constant;
+pub mod gaussian_gate;
 pub mod cpmg;
 pub mod idle;
 pub mod pi_ny;
@@ -10,6 +11,7 @@ pub mod pi_y;
 
 pub use atm_gate::ATMGate;
 pub use constant::Constant;
+pub use gaussian_gate::GaussianGate;
 pub use cpmg::CPMG;
 pub use idle::Idle;
 pub use pi_ny::PiNY;

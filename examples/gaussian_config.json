@@ -1,0 +1,59 @@
+{
+	"experiment_settings": {
+		"num_threads": 8
+	},
+	"simulation_settings": {
+		"step_size": 0.001,
+		"num_shots": 20,
+		"num_samples": 500,
+		"method": "PadeState",
+		"frame": "Rotating"
+	},
+	"output": {
+		"state": true,
+		"probability": "-z",
+		"measurement": true,
+		"bloch_coords": true,
+		"larmors": true,
+		"times": true,
+		"waveform": true,
+		"hamiltonians": false,
+		"adiabaticity": false,
+		"eigenstates": false
+	},
+	"circuit": { 
+		"gates": [
+			{
+				"type": "GaussianGate",
+				"parameters": {
+					"peak_amplitude": 2,
+					"frequency": 0,
+					"phase": 0,
+					"duration": { "linspace": [0.6, 10, 300] }
+				}
+			}
+		],
+		"order": ["GaussianGate"],
+		"guess_rabi": 1
+	},
+	"qubits": [
+		{
+			"larmor": {
+				"base_value": 0,
+                "pink_noise": {
+					"power": 0.4,
+					"exponent": 1,
+					"distribution": "gaussian"
+				},
+                "white_noise": {
+					"power": 0,
+					"distribution": "uniform"
+				}
+			},
+			"guess_larmor": 0,
+			"rabi": 1,
+			"decoherence": 0,
+			"init_state": "+z"
+		}
+	]
+}
