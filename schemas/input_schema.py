@@ -96,6 +96,7 @@ type GateType = Literal[
     "PiNY",
     "ATMGate",
     "CPMG",
+    "Gaussian",
 ]
 
 class Gate(BaseModel):
@@ -137,6 +138,14 @@ class CPMG(Gate):
     parameters: dict[Literal["tau", "num_pi"], Parameter]
 
 
+class Gaussian(Gate):
+    type: Literal["GaussianGate"]
+    parameters: dict[
+        Literal["peak_amplitude", "frequency", "phase", "duration"],
+        Parameter,
+    ]
+
+
 class PiO2X(Gate):
     type: Literal["PiO2X"]
 
@@ -158,7 +167,7 @@ class PiNY(Gate):
 
 
 type Gates = Annotated[
-    Idle | Constant | ATM | CPMG | PiO2X | PiX | PiO2Y | PiY | PiNY,
+    Idle | Constant | ATM | CPMG | PiO2X | PiX | PiO2Y | PiY | PiNY | Gaussian,
     Field(discriminator="type")
 ]
 

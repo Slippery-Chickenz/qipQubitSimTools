@@ -256,6 +256,7 @@
                     "ATM": "#/$defs/ATM",
                     "CPMG": "#/$defs/CPMG",
                     "Constant": "#/$defs/Constant",
+                    "GaussianGate": "#/$defs/Gaussian",
                     "Idle": "#/$defs/Idle",
                     "PiNY": "#/$defs/PiNY",
                     "PiO2X": "#/$defs/PiO2X",
@@ -292,8 +293,54 @@
                 },
                 {
                     "$ref": "#/$defs/PiNY"
+                },
+                {
+                    "$ref": "#/$defs/Gaussian"
                 }
             ]
+        },
+        "Gaussian": {
+            "properties": {
+                "name": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the gate.",
+                    "title": "Name"
+                },
+                "type": {
+                    "const": "GaussianGate",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "parameters": {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/Parameter"
+                    },
+                    "propertyNames": {
+                        "enum": [
+                            "peak_amplitude",
+                            "frequency",
+                            "phase",
+                            "duration"
+                        ]
+                    },
+                    "title": "Parameters",
+                    "type": "object"
+                }
+            },
+            "required": [
+                "type",
+                "parameters"
+            ],
+            "title": "Gaussian",
+            "type": "object"
         },
         "GeomSpace": {
             "properties": {
