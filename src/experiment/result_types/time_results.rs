@@ -2,7 +2,7 @@ use crate::experiment::experiment_results::ExperimentResult;
 use crate::simulation::SimulationResultGetter;
 
 use hdf5::{Group, Result};
-use ndarray::{Array1, ArrayD, IntoDimension, Ix2, IxDyn, SliceInfo, SliceInfoElem};
+use ndarray::{Array1, ArrayD, IntoDimension, Ix1, IxDyn, SliceInfo, SliceInfoElem};
 
 pub struct TimeResults {
     /// Multi-Dimensional array to store the results of the sweep in
@@ -12,12 +12,12 @@ pub struct TimeResults {
 impl TimeResults {
     pub fn from_json(
         mut results_dim: Vec<usize>,
-        num_shots: usize,
+        _num_shots: usize,
         num_samples: usize,
     ) -> TimeResults {
-        if num_shots > 1 {
-            results_dim.push(num_shots);
-        }
+        // if num_shots > 1 {
+        //     results_dim.push(num_shots);
+        // }
         if num_samples > 1 {
             results_dim.push(num_samples);
         }
@@ -46,18 +46,18 @@ impl ExperimentResult for TimeResults {
             slice_info_vec.push(SliceInfoElem::Index(index.clone() as isize));
         }
 
-        slice_info_vec.push(SliceInfoElem::Slice {
-            start: 0,
-            end: None,
-            step: 1,
-        });
+        // slice_info_vec.push(SliceInfoElem::Slice {
+        //     start: 0,
+        //     end: None,
+        //     step: 1,
+        // });
         slice_info_vec.push(SliceInfoElem::Slice {
             start: 0,
             end: None,
             step: 1,
         });
 
-        let slice_info: SliceInfo<Vec<SliceInfoElem>, IxDyn, Ix2> =
+        let slice_info: SliceInfo<Vec<SliceInfoElem>, IxDyn, Ix1> =
             SliceInfo::try_from(slice_info_vec).unwrap();
         self.times.slice_mut(slice_info).assign(&sample_times);
         return;

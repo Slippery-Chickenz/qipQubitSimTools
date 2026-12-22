@@ -2,7 +2,7 @@ use crate::experiment::experiment_results::ExperimentResult;
 use crate::simulation::SimulationResultGetter;
 
 use hdf5::{Group, Result};
-use ndarray::{Array3, ArrayD, Axis, Ix2, Ix3, IxDyn, SliceInfo, SliceInfoElem};
+use ndarray::{Array3, ArrayD, Axis, Ix1, Ix2, Ix3, IxDyn, SliceInfo, SliceInfoElem};
 use num_complex::Complex64;
 
 pub struct StateResults {
@@ -68,7 +68,13 @@ impl ExperimentResult for StateResults {
         }
 
         // Assign the results depending on if there is more than 1 shot/sample
-        if states.shape()[0] == 1 && states.shape()[1] != 1 {
+        if states.shape()[0] == 1 && states.shape()[1] == 1 {
+            let slice_info: SliceInfo<Vec<SliceInfoElem>, IxDyn, Ix1> =
+                SliceInfo::try_from(slice_info_vec.clone()).unwrap();
+            self.states
+                .slice_mut(slice_info)
+                .assign(&states.index_axis_move(Axis(0), 0));
+        } else if states.shape()[0] == 1 && states.shape()[1] != 1 {
             let slice_info: SliceInfo<Vec<SliceInfoElem>, IxDyn, Ix2> =
                 SliceInfo::try_from(slice_info_vec.clone()).unwrap();
             self.states
