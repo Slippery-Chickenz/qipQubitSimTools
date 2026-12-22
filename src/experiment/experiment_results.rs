@@ -1,5 +1,4 @@
 use std::rc::Rc;
-use std::str::FromStr;
 
 use super::SweepParameter;
 use crate::simulation::{Circuit, SimulationResultGetter};
@@ -17,7 +16,6 @@ use super::result_types::TimeResults;
 use super::waveform_saver::WaveformSaver;
 
 use hdf5::types::VarLenAscii;
-use hdf5::types::VarLenUnicode;
 use hdf5::{Group, Result};
 use serde_json::{Map, Value};
 
@@ -96,7 +94,7 @@ impl ExperimentResults {
                 results: results,
                 sweep_parameters: sweep_parameters,
                 waveform_saver: Option::None,
-                input_json: input_json
+                input_json: input_json,
             },
             save_hamiltonians,
             save_waveform,
@@ -219,7 +217,6 @@ impl ExperimentResults {
         let json_as_unicode: VarLenAscii = VarLenAscii::from_ascii(&self.input_json).unwrap();
         let json_input_ds = file.new_dataset::<VarLenAscii>().create("Input").unwrap();
         json_input_ds.write_scalar(&json_as_unicode)?;
-
 
         // Loop through all the results and save them and collect the duration of all of them
         let results_group: Group = file.create_group("results")?;

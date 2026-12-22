@@ -53,10 +53,7 @@ impl LarmorFrequencyBlueprint {
 
             let exponent_sweep_parameter: (f64, Option<SweepParameter>) = SweepParameter::from_json(
                 "pink_noise_exponent",
-                serde_json::from_value(
-                    pink_noise_parameters.remove("exponent").unwrap(),
-                )
-                .unwrap(),
+                serde_json::from_value(pink_noise_parameters.remove("exponent").unwrap()).unwrap(),
             );
             if let Some(sweep_parameter) = exponent_sweep_parameter.1 {
                 swept_parameters.push(sweep_parameter);
@@ -144,7 +141,9 @@ impl LarmorFrequencyBlueprint {
         match sweep_parameter.get_path(path_index).as_str() {
             "base_value" => self.base_value = sweep_parameter.get_value(value_index),
             "pink_noise_power" => self.pink_noise_power = sweep_parameter.get_value(value_index),
-            "pink_noise_exponent" => self.pink_noise_exponent = sweep_parameter.get_value(value_index),
+            "pink_noise_exponent" => {
+                self.pink_noise_exponent = sweep_parameter.get_value(value_index)
+            }
             "white_noise_power" => self.white_noise_power = sweep_parameter.get_value(value_index),
             _ => return,
         }

@@ -63,9 +63,8 @@ impl Experiment {
     }
     /// Get an experiment object from a map of strings to json values
     pub fn from_json(json_value: Value) -> Experiment {
-
         let json_string: String = serde_json::to_string_pretty(&json_value).unwrap();
-        
+
         let mut json_values: Map<String, Value> = serde_json::from_value(json_value).unwrap();
 
         // Get the experiment settings
@@ -148,7 +147,6 @@ impl Experiment {
     }
     /// Run the experiment defined in this class and save the results to the given filename
     pub fn run_experiment(&mut self, filename: &str) -> Result<()> {
-
         // Send the first simulated circuit to the results to save waveform
         if self.save_waveform {
             self.results

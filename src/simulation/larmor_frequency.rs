@@ -5,7 +5,7 @@ use crate::simulation::{SimulationSettings, SimulationTimes};
 use ndarray::{Array1, Array2};
 use num_complex::Complex64;
 use rand::{RngExt, rng};
-use rand_distr::{StandardUniform, StandardNormal};
+use rand_distr::{StandardNormal, StandardUniform};
 use rustfft::FftPlanner;
 
 /// Noise distributions
@@ -118,7 +118,9 @@ impl LarmorFrequency {
                 for i in 0..pink_noise_values.len() {
                     pink_noise_values[i].re = random_generator.sample(StandardUniform);
                     if i != 0 {
-                        fft_frequency_scalings[i] = ((fft_frequency_scalings.len() as f64 * dt) / (i as f64)).powf(self.pink_noise_exponent / 2.);
+                        fft_frequency_scalings[i] = ((fft_frequency_scalings.len() as f64 * dt)
+                            / (i as f64))
+                            .powf(self.pink_noise_exponent / 2.);
                     }
                 }
             }
@@ -126,7 +128,9 @@ impl LarmorFrequency {
                 for i in 0..pink_noise_values.len() {
                     pink_noise_values[i].re = random_generator.sample(StandardNormal);
                     if i != 0 {
-                        fft_frequency_scalings[i] = ((fft_frequency_scalings.len() as f64 * dt) / (i as f64)).powf(self.pink_noise_exponent / 2.);
+                        fft_frequency_scalings[i] = ((fft_frequency_scalings.len() as f64 * dt)
+                            / (i as f64))
+                            .powf(self.pink_noise_exponent / 2.);
                     }
                 }
             }
