@@ -158,7 +158,7 @@ impl From<&GateBlueprint> for ATMGate {
 impl From<&GateBlueprint> for CPMG {
     /// Convert from a reference to a gate blueprint to an CPMG Gate
     fn from(blueprint: &GateBlueprint) -> CPMG {
-        return CPMG::new_raw(blueprint.get("tau"), blueprint.get("num_pi") as usize);
+        return CPMG::new_raw(blueprint.get("wait_time"), blueprint.get("num_pi") as usize);
     }
 }
 

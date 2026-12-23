@@ -11,20 +11,20 @@ pub struct CPMG {
 
 impl CPMG {
     /// Get a Box to an Idle gate given a duration
-    pub fn new(tau: f64, num_pi: usize) -> Box<CPMG> {
-        return Box::new(CPMG::new_raw(tau, num_pi));
+    pub fn new(wait_time: f64, num_pi: usize) -> Box<CPMG> {
+        return Box::new(CPMG::new_raw(wait_time, num_pi));
     }
     /// Get a raw Idle gate object given a duration
-    pub fn new_raw(tau: f64, num_pi: usize) -> CPMG {
+    pub fn new_raw(wait_time: f64, num_pi: usize) -> CPMG {
         // Special case of no pi gates
         if num_pi == 0 {
             return CPMG {
-                gates: vec![Idle::new(tau)],
-                duration: tau,
+                gates: vec![Idle::new(wait_time)],
+                duration: wait_time,
             };
         }
 
-        let idle_time: f64 = tau / (num_pi * 2) as f64;
+        let idle_time: f64 = wait_time / (num_pi * 2) as f64;
 
         let mut gates: Vec<Box<dyn Gate + Send>> = vec![Idle::new(idle_time), PiY::new()];
         let pi_x_duration = gates[1].get_duration();
@@ -38,7 +38,7 @@ impl CPMG {
 
         return CPMG {
             gates: gates,
-            duration: tau + (pi_x_duration * num_pi as f64),
+            duration: wait_time + (pi_x_duration * num_pi as f64),
         };
     }
     /// Get the correct gate index and time within that gate given a time within the gate
