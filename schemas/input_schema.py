@@ -96,7 +96,7 @@ type GateType = Literal[
     "PiNY",
     "ATMGate",
     "CPMG",
-    "Gaussian",
+    "GaussianGate",
 ]
 
 class Gate(BaseModel):
