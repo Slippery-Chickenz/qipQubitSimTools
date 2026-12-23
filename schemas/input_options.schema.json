@@ -21,22 +21,7 @@
                     "type": "string"
                 },
                 "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "enum": [
-                            "max_amplitude",
-                            "max_frequency",
-                            "rise_gradient",
-                            "fall_gradient",
-                            "rise_time",
-                            "fall_time",
-                            "duration"
-                        ]
-                    },
-                    "title": "Parameters",
-                    "type": "object"
+                    "$ref": "#/$defs/ATMGateParameters"
                 }
             },
             "required": [
@@ -44,6 +29,49 @@
                 "parameters"
             ],
             "title": "ATM",
+            "type": "object"
+        },
+        "ATMGateParameters": {
+            "properties": {
+                "max_amplitude": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Maximum amplitude of the pulse which is constant over the middle section."
+                },
+                "max_frequency": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Maximum frequency offset which is ramped the 0 over the middle section."
+                },
+                "rise_gradient": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Gradient at the start of the rising edge. Value between (0,1) with 0 being almost flat and 1 being a linear line to the max amplitude."
+                },
+                "fall_gradient": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Gradient at the end of the falling edge. Value between (0,1) with 0 being almost flat and 1 being a linear line to the max amplitude."
+                },
+                "rise_time": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Duration of the rising edge of the pulse."
+                },
+                "fall_time": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Duration of the falling edge of the pulse."
+                },
+                "duration": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Total duration of the pulse."
+                }
+            },
+            "required": [
+                "max_amplitude",
+                "max_frequency",
+                "rise_gradient",
+                "fall_gradient",
+                "rise_time",
+                "fall_time",
+                "duration"
+            ],
+            "title": "ATMGateParameters",
             "type": "object"
         },
         "CPMG": {
@@ -67,17 +95,7 @@
                     "type": "string"
                 },
                 "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "enum": [
-                            "tau",
-                            "num_pi"
-                        ]
-                    },
-                    "title": "Parameters",
-                    "type": "object"
+                    "$ref": "#/$defs/CPMGGateParameters"
                 }
             },
             "required": [
@@ -85,6 +103,30 @@
                 "parameters"
             ],
             "title": "CPMG",
+            "type": "object"
+        },
+        "CPMGGateParameters": {
+            "properties": {
+                "wait_time": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Total wait across the entire pulse sequence (Interpulse wait times are 2tau = wait_time / num_pi).",
+                    "examples": [
+                        1
+                    ]
+                },
+                "num_pi": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Number of PiY gates to play.",
+                    "examples": [
+                        0
+                    ]
+                }
+            },
+            "required": [
+                "wait_time",
+                "num_pi"
+            ],
+            "title": "CPMGGateParameters",
             "type": "object"
         },
         "Circuit": {
@@ -114,7 +156,7 @@
                     "$ref": "#/$defs/Parameter"
                 },
                 "order": {
-                    "description": "The order in which to use a gate. Use the `name` of the gate.",
+                    "description": "The order in which to use a gate. Use the `name` of the gate (If no name is specified then use 'type').",
                     "items": {
                         "type": "string"
                     },
@@ -151,19 +193,7 @@
                     "type": "string"
                 },
                 "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "enum": [
-                            "amplitude",
-                            "frequency",
-                            "phase",
-                            "duration"
-                        ]
-                    },
-                    "title": "Parameters",
-                    "type": "object"
+                    "$ref": "#/$defs/ConstantGateParameters"
                 }
             },
             "required": [
@@ -171,6 +201,46 @@
                 "parameters"
             ],
             "title": "Constant",
+            "type": "object"
+        },
+        "ConstantGateParameters": {
+            "properties": {
+                "amplitude": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Amplitude to modulate the pulse to.",
+                    "examples": [
+                        1
+                    ]
+                },
+                "frequency": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Frequency to modulate the pulse to.",
+                    "examples": [
+                        0
+                    ]
+                },
+                "phase": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Phase to modulate the pulse to.",
+                    "examples": [
+                        0
+                    ]
+                },
+                "duration": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Duration of the pulse.",
+                    "examples": [
+                        1
+                    ]
+                }
+            },
+            "required": [
+                "amplitude",
+                "frequency",
+                "phase",
+                "duration"
+            ],
+            "title": "ConstantGateParameters",
             "type": "object"
         },
         "Distribution": {
@@ -185,7 +255,7 @@
                         }
                     ],
                     "default": null,
-                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "description": "An identifier to keep this sweep in sync with other sweeps with the same ID (currently unimplemented)",
                     "title": "Id"
                 },
                 "distribution": {
@@ -243,7 +313,7 @@
                         }
                     ],
                     "default": null,
-                    "description": "Number of threads to use for multi-threading.",
+                    "description": "Number of threads to use for for an experiment",
                     "title": "Num Threads"
                 }
             },
@@ -316,23 +386,12 @@
                 },
                 "type": {
                     "const": "GaussianGate",
+                    "description": "Play a pulse with the amplitude modulated to the form of a Gaussian.",
                     "title": "Type",
                     "type": "string"
                 },
                 "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "enum": [
-                            "peak_amplitude",
-                            "frequency",
-                            "phase",
-                            "duration"
-                        ]
-                    },
-                    "title": "Parameters",
-                    "type": "object"
+                    "$ref": "#/$defs/GaussianGateParameters"
                 }
             },
             "required": [
@@ -340,6 +399,46 @@
                 "parameters"
             ],
             "title": "Gaussian",
+            "type": "object"
+        },
+        "GaussianGateParameters": {
+            "properties": {
+                "peak_amplitude": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Peak amplitude of the Gaussian used to module the pulse amplitude.",
+                    "examples": [
+                        1
+                    ]
+                },
+                "frequency": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Frequency to modulate the pulse to.",
+                    "examples": [
+                        0
+                    ]
+                },
+                "phase": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Phase to modulate the pulse to.",
+                    "examples": [
+                        0
+                    ]
+                },
+                "duration": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Duration of the Gaussian pulse.",
+                    "examples": [
+                        1
+                    ]
+                }
+            },
+            "required": [
+                "peak_amplitude",
+                "frequency",
+                "phase",
+                "duration"
+            ],
+            "title": "GaussianGateParameters",
             "type": "object"
         },
         "GeomSpace": {
@@ -354,7 +453,7 @@
                         }
                     ],
                     "default": null,
-                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "description": "An identifier to keep this sweep in sync with other sweeps with the same ID (currently unimplemented)",
                     "title": "Id"
                 },
                 "geomspace": {
@@ -395,14 +494,7 @@
                     "type": "string"
                 },
                 "parameters": {
-                    "additionalProperties": {
-                        "$ref": "#/$defs/Parameter"
-                    },
-                    "propertyNames": {
-                        "const": "duration"
-                    },
-                    "title": "Parameters",
-                    "type": "object"
+                    "$ref": "#/$defs/IdleGateParameters"
                 }
             },
             "required": [
@@ -410,6 +502,22 @@
                 "parameters"
             ],
             "title": "Idle",
+            "type": "object"
+        },
+        "IdleGateParameters": {
+            "properties": {
+                "duration": {
+                    "$ref": "#/$defs/Parameter",
+                    "description": "Duration to idle for.",
+                    "examples": [
+                        1
+                    ]
+                }
+            },
+            "required": [
+                "duration"
+            ],
+            "title": "IdleGateParameters",
             "type": "object"
         },
         "InitState": {
@@ -481,7 +589,7 @@
                         }
                     ],
                     "default": null,
-                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "description": "An identifier to keep this sweep in sync with other sweeps with the same ID (currently unimplemented)",
                     "title": "Id"
                 },
                 "linspace": {
@@ -513,7 +621,7 @@
                         }
                     ],
                     "default": null,
-                    "description": "An identifier to keep this sweep in sync with other sweeps",
+                    "description": "An identifier to keep this sweep in sync with other sweeps with the same ID (currently unimplemented)",
                     "title": "Id"
                 },
                 "logspace": {
@@ -537,7 +645,7 @@
             "properties": {
                 "waveform": {
                     "default": false,
-                    "description": "Toggle saving the waveform.",
+                    "description": "Toggle saving the waveform (Will only save 1 waveform, it will use the first combination of parameters).",
                     "title": "Waveform",
                     "type": "boolean"
                 },
@@ -603,7 +711,7 @@
                         }
                     ],
                     "default": null,
-                    "description": "At each sample, save the Hamiltonian matrix (2x2).",
+                    "description": "At each sample, save the Hamiltonian matrix (2x2 if not vectorized. 4x4 otherwise.).",
                     "title": "Hamiltonian"
                 },
                 "larmors": {
@@ -661,7 +769,7 @@
                         }
                     ],
                     "default": null,
-                    "description": "At each sample, save the state of the qubit in the z basis",
+                    "description": "At each sample, save the state of the qubit in the z basis.If not using PadeState method then a density matrix will be saved instead.",
                     "title": "State"
                 },
                 "time": {
@@ -708,6 +816,7 @@
                 },
                 "type": {
                     "const": "PiNY",
+                    "description": "Perform a pi rotation about the -Y axis.",
                     "title": "Type",
                     "type": "string"
                 }
@@ -735,6 +844,7 @@
                 },
                 "type": {
                     "const": "PiO2X",
+                    "description": "Perform a pi/2 rotation about the +X axis.",
                     "title": "Type",
                     "type": "string"
                 }
@@ -762,6 +872,7 @@
                 },
                 "type": {
                     "const": "PiO2Y",
+                    "description": "Perform a pi/2 rotation about the +Y axis.",
                     "title": "Type",
                     "type": "string"
                 }
@@ -789,6 +900,7 @@
                 },
                 "type": {
                     "const": "PiX",
+                    "description": "Perform a pi rotation about the +X axis.",
                     "title": "Type",
                     "type": "string"
                 }
@@ -816,6 +928,7 @@
                 },
                 "type": {
                     "const": "PiY",
+                    "description": "Perform a pi rotation about the +Y axis.",
                     "title": "Type",
                     "type": "string"
                 }
@@ -830,7 +943,7 @@
             "properties": {
                 "exponent": {
                     "$ref": "#/$defs/Parameter",
-                    "description": "The exponent of the frequency. e.g. `1/f^{exponent}"
+                    "description": "The exponent of the frequency. e.g. `1/f^{exponent}'"
                 }
             },
             "required": [
@@ -870,7 +983,7 @@
         "SimulationSettings": {
             "properties": {
                 "step_size": {
-                    "description": "The duration (in nanoseconds) of a single step.",
+                    "description": "The duration (in microseconds) of a single step.",
                     "title": "Step Size",
                     "type": "number"
                 },
@@ -885,7 +998,7 @@
                     "type": "integer"
                 },
                 "method": {
-                    "description": "The computational method to generate the time evolution matrix. RK stands for Runge-Kutta. (PadeState is likely the fastest)",
+                    "description": "The computational method to generate the time evolution matrix. RK stands for Runge-Kutta. (PadeState is likely the fastest as it is the only one which uses a state vector rather than a density matrix.)",
                     "enum": [
                         "RK",
                         "RKVectorized",
